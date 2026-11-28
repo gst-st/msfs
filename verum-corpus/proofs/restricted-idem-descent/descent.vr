@@ -1,0 +1,61 @@
+// MSFS prop:restricted-idem-descent. The hypotheses below are the
+// restrictions, comparison components and unique gluing laws in the paper.
+
+// On a chart where the original fibre is retained, evaluation sends every
+// global point-to-point arrow to an arrow of the observed fibre. Conjugating
+// by the two chart identifications lets the original point test read its label.
+public theorem observed_point_arrow_reflects_label(
+    label: Type, total: Type, fibre: Type,
+    arrow: fn(total, total) -> Type, local_arrow: fn(fibre, fibre) -> Type,
+    point: fn(label) -> total, probe: fn(label) -> fibre, observe: fn(total) -> fibre,
+    restrict_arrow: fn<x: meta total, y: meta total>(arrow(x, y)) -> local_arrow(observe(x), observe(y)),
+    compose: fn<x: meta fibre, y: meta fibre, z: meta fibre>(local_arrow(x, y), local_arrow(y, z)) -> local_arrow(x, z),
+    read_label: fn<b: meta label, c: meta label>(local_arrow(probe(b), probe(c))) -> Path<label>(b, c),
+    b: label, c: label,
+    into_chart: local_arrow(probe(b), observe(point(b))),
+    out_of_chart: local_arrow(observe(point(c)), probe(c)),
+    candidate: arrow(point(b), point(c))
+): b == c
+proof by exact(read_label(b, c, compose(probe(b), observe(point(c)), probe(c),
+    compose(probe(b), observe(point(b)), observe(point(c)), into_chart,
+        restrict_arrow(point(b), point(c), candidate)), out_of_chart)));
+
+// A comparison commuting with both overlap restrictions carries a matching
+// pair to a matching pair. Paths witness compatibility in the discrete fibres.
+public theorem comparison_transports_matching_pair(
+    lhs: Type, rhs: Type, overlap: Type,
+    new_lhs: Type, new_rhs: Type, new_overlap: Type,
+    left_edge: fn(lhs) -> overlap, right_edge: fn(rhs) -> overlap,
+    new_left_edge: fn(new_lhs) -> new_overlap, new_right_edge: fn(new_rhs) -> new_overlap,
+    left_map: fn(lhs) -> new_lhs, right_map: fn(rhs) -> new_rhs, overlap_map: fn(overlap) -> new_overlap,
+    l: lhs, r: rhs,
+    left_square: Path<new_overlap>(new_left_edge(left_map(l)), overlap_map(left_edge(l))),
+    right_square: Path<new_overlap>(new_right_edge(right_map(r)), overlap_map(right_edge(r))),
+    agree: Path<overlap>(left_edge(l), right_edge(r))
+): new_left_edge(left_map(l)) == new_right_edge(right_map(r))
+proof by rewrite(left_square); rewrite(agree); rewrite < right_square; reflexivity;
+
+// Let family be the type of compatible pairs on the charts. A and B each
+// satisfy the sheaf bijection onto family. The round trip through B is the
+// identity on A. Interchanging the two presentations gives the other law.
+public theorem matching_glue_round_trip(
+    a: Type, b: Type, family: Type,
+    read_a: fn(a) -> family, glue_a: fn(family) -> a,
+    read_b: fn(b) -> family, glue_b: fn(family) -> b,
+    x: a,
+    b_restrict_glue: Path<family>(read_b(glue_b(read_a(x))), read_a(x)),
+    a_glue_restrict: Path<a>(glue_a(read_a(x)), x)
+): glue_a(read_b(glue_b(read_a(x)))) == x
+proof by rewrite(b_restrict_glue); exact(a_glue_restrict);
+
+// Both old representatives restrict to the same compatible family. Their
+// images in any completion that reconstructs objects by unique gluing agree.
+public theorem equal_restrictions_erase_global_distinction(
+    old: Type, family: Type, completed: Type,
+    restrict_old: fn(old) -> family, glue: fn(family) -> completed, unit_map: fn(old) -> completed,
+    x: old, y: old,
+    x_glued: Path<completed>(unit_map(x), glue(restrict_old(x))),
+    y_glued: Path<completed>(unit_map(y), glue(restrict_old(y))),
+    same_family: Path<family>(restrict_old(x), restrict_old(y))
+): unit_map(x) == unit_map(y)
+proof by rewrite(x_glued); rewrite(same_family); rewrite < y_glued; reflexivity;

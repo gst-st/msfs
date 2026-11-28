@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Replay the four conditional descent lemmas for prop:restricted-idem-descent."""
+import argparse
+import copy
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from verify_source_afnt import worker_term
+from verify_source_membership import ROOT, require, sha
+from verify_source_minimal_points import run as replay_lemmas
+from verify_wave1_proofs import check, expect_universe, parse_and_compile_vr_text
+
+
+MUTATIONS = {
+    "observed_point_arrow_reflects_label": ("restrict_arrow(point(b), point(c), candidate)", "candidate"),
+    "comparison_transports_matching_pair": ("rewrite(agree);", ""),
+    "matching_glue_round_trip": ("rewrite(b_restrict_glue);", ""),
+    "equal_restrictions_erase_global_distinction": ("rewrite(same_family);", ""),
+}
+
+
+def kernel_replay(kernel, judgment):
+    payload = json.dumps(judgment, sort_keys=True, separators=(",", ":")).encode()
+    process = subprocess.run([str(kernel)], input=payload, capture_output=True, timeout=30)
+    verdict = json.loads(process.stdout)
+    require(verdict["profile"] == "verum-native/1", "Unexpected native proof profile")
+    return process.returncode, verdict, sha(payload)
+
+
+def verify_judgment(kernel, declaration, level, judgment):
+    # The independent parser sets its universe from the argument. Restore its
+    # input notation from the exact declaration span returned by Verum.
+    if level:
+        declaration = declaration.replace(f"Type({level})", "Type")
+    reference = parse_and_compile_vr_text(declaration, level)
+    statement = reference["claimed_type"]
+    expect_universe((), statement)
+    check((), reference["term"], statement)
+    require(worker_term(statement) == judgment["statement"], "Independent statement mismatch")
+    require(worker_term(reference["term"]) == judgment["certificate"]["term"], "Independent proof mismatch")
+
+    status, admitted, _ = kernel_replay(kernel, judgment)
+    require(status == 0 and admitted["accepted"] is True and admitted["outcome"] == "accepted"
+            and admitted["diagnostic"] is None, "Standalone kernel failed to admit the source judgment")
+
+    # Keep the statement, claimed type and every outer lambda. Substitute the
+    # final hypothesis for the body: each lemma needs a genuine derivation.
+    negative = copy.deepcopy(judgment)
+    body = negative["certificate"]["term"]
+    while "Lam" in body:
+        body = body["Lam"][1]
+    require(body != {"Var": 0}, "Kernel control left the proof unchanged")
+    body.clear()
+    body["Var"] = 0
+    status, rejected, digest = kernel_replay(kernel, negative)
+    diagnostic = rejected["diagnostic"] or {}
+    require(status == 1 and rejected["accepted"] is False and rejected["outcome"] == "rejected"
+            and diagnostic.get("code") == "type_mismatch" and diagnostic.get("stage") == "substitution"
+            and admitted["checker"] == rejected["checker"], "Expected native type mismatch for changed body")
+    return {"exact_independent_source_terms": True, "standalone_kernel": {
+        "checker": admitted["checker"], "outcome": admitted["outcome"],
+        "mutation": {"body": {"Var": 0}, "judgment_sha256": digest,
+                     "outcome": rejected["outcome"], "diagnostic": diagnostic}}}
+
+
+def run(checker, kernel, source, paper):
+    kernel_digest = sha(kernel.read_bytes())
+    report = replay_lemmas(checker, source, paper, anchor=rb"\label{prop:restricted-idem-descent}",
+                           profile="msfs-restricted-idem-descent-replay/1", mutations=MUTATIONS,
+                           check_judgment=lambda text, level, j: verify_judgment(kernel, text, level, j))
+    require(sha(kernel.read_bytes()) == kernel_digest, "Standalone kernel changed during replay")
+    report["standalone_kernel_binary_sha256"] = kernel_digest
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checker", required=True, type=Path, help="verum-source-replay executable")
+    parser.add_argument("--kernel", required=True, type=Path, help="verum-proof executable")
+    parser.add_argument("--source", type=Path, default=ROOT / "proofs/restricted-idem-descent/descent.vr")
+    parser.add_argument("--paper", type=Path, default=ROOT.parent / "paper-en/paper.tex")
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    result = run(args.checker.resolve(strict=True), args.kernel.resolve(strict=True),
+                 args.source.read_bytes().decode("utf-8"), args.paper.read_bytes())
+    if args.report:
+        with TemporaryDirectory(dir=args.report.parent) as directory:
+            temporary = Path(directory) / "report.json"
+            temporary.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+            temporary.replace(args.report)
+    count = len(result["cases"])
+    print(f"{count} independent source matches and native admissions, "
+          f"{count} source mutations and {count} kernel term mutations rejected.")

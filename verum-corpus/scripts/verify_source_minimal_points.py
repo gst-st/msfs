@@ -38,18 +38,26 @@ def kernel_term(node):
     raise ValueError(f"Unsupported constructor in minimal-point proof: {tag}")
 
 
-def run(checker, source, paper):
+def check_reachability_judgment(declaration, level, judgment):
+    statement = kernel_term(judgment["statement"])
+    expect_universe((), statement)
+    check((), kernel_term(judgment["certificate"]["term"]), statement)
+    return {}
+
+
+def run(checker, source, paper, *, anchor=rb"\label{prop:restricted-idem-sites}",
+        profile="msfs-restricted-idem-source-replay/1", mutations=MUTATIONS,
+        check_judgment=check_reachability_judgment):
     checker_digest = sha(checker.read_bytes())
-    anchor = rb"\label{prop:restricted-idem-sites}"
-    require(paper.count(anchor) == 1, "Expected the unique restricted-sites proposition")
+    require(paper.count(anchor) == 1, f"Expected exactly one proposition anchor {anchor!r}")
     start = paper.rindex(rb"\begin{proposition}", 0, paper.index(anchor))
     end = paper.index(rb"\end{proof}", paper.index(anchor)) + len(rb"\end{proof}")
     cases = []
     names = re.findall(r"^public theorem (\w+)\(", source, re.MULTILINE)
-    require(names == list(MUTATIONS), "Unexpected theorem inventory or order")
+    require(names == list(mutations), "Unexpected theorem inventory or order")
     for level in (0, 1, 2):
         text = re.sub(r"\bType\b", f"Type({level})", source) if level else source
-        for name, (original, replacement) in MUTATIONS.items():
+        for name, (original, replacement) in mutations.items():
             request = {"profile": PROFILE, "source": text, "declaration": name}
             verified = checked_source(checker, request)
             require(verified["status"] == "verified" and verified["native"]["accepted"],
@@ -57,12 +65,10 @@ def run(checker, source, paper):
             judgment = verified["judgment"]
             require(judgment["statement"] == judgment["certificate"]["claimed_type"],
                     f"Statement/certificate mismatch in {name}@{level}")
-            statement = kernel_term(judgment["statement"])
-            expect_universe((), statement)
-            check((), kernel_term(judgment["certificate"]["term"]), statement)
             span = verified["source"]["span"]
             declaration = text.encode()[span["start"]:span["end"]].decode()
-            proof = declaration.split("proof =", 1)[1]
+            evidence = check_judgment(declaration, level, judgment)
+            proof = re.split(r"^proof (?:=|by)\s+", declaration, maxsplit=1, flags=re.MULTILINE)[1]
             require(proof.count(original) == text.count(original) == 1,
                     f"Expected one named mutation site in the proof of {name}")
             rejected = checked_source(checker, dict(request, source=text.replace(original, replacement)))
@@ -73,10 +79,10 @@ def run(checker, source, paper):
             cases.append({"declaration": name, "universe": level, "source": verified["source"],
                           "elaborator": verified["elaborator"], "native": verified["native"],
                           "judgment_sha256": sha(json.dumps(judgment, sort_keys=True, separators=(",", ":")).encode()),
-                          "independent_typecheck": True, "mutation": {"original": original, "replacement": replacement,
+                          "independent_typecheck": True, **evidence, "mutation": {"original": original, "replacement": replacement,
                           "source": rejected["source"], "diagnostic": diagnostic}})
     require(sha(checker.read_bytes()) == checker_digest, "Worker changed during replay")
-    return {"profile": "msfs-restricted-idem-source-replay/1", "checker_binary_sha256": checker_digest,
+    return {"profile": profile, "checker_binary_sha256": checker_digest,
             "source_sha256": sha(source.encode()), "paper_sha256": sha(paper),
             "proposition_and_proof_sha256": sha(paper[start:end]), "cases": cases}
 
