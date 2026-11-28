@@ -2,28 +2,35 @@
   "profile": "msfs-source-correspondence/1",
   "source": {
     "path": "paper-en/paper.tex",
-    "sha256": "de3dbf95890c725507b48c60f88679c18ee22dd1d963a3dd188f071aea1c26b6",
+    "sha256": "62e8327a6fa18464a967d016eee20f66b21274454daba7b75486d68658c44b08",
     "fragments": [
       {
         "anchor": "thm:afnt-alpha",
-        "start": 82621,
-        "end": 84803,
-        "quote": "\\begin{theorem}[Boundary Lemma: emptiness of $\\LAbs$; AFN-T $(\\alpha)$-part]\\label{thm:afnt-alpha}\nLet $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, and let $X$ be a pointed $(\\infty, n)$-categorical object satisfying $(F_S)$ via $\\iota_F : F \\hookrightarrow S$ and $(\\Syn(F), [\\phi_X]_F) \\simeq_{(\\infty, n)} X$:\n\\begin{enumerate}[nosep,label=(\\roman*)]\n\\item \\emph{Direct / slice-conservative mechanism $(\\alpha_0)$}: whenever the $(F_S)$-presentation is direct ($F = S$) or slice-conservative, already the sub-pair $(F_S) \\wedge (\\Pi_{4, S, n})$ is inconsistent (for every $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, without further hypotheses).\n\\item \\emph{Strong diagonal anti-absoluteness $(\\alpha_{\\mathrm{diag}})$}: suppose in addition that (a) the r.e.\\ axiom set of $S$ is fixed by a canonical $\\Sigma_1$-binumeration $\\sigma_S$ in $\\mathsf{Q}$ (stronger than bare (R4), determining the canonical $\\Pi_1^0$ consistency sentence $\\Con_{\\sigma_S}(S)$), and (b) the composite interpretation $J := \\iota_F \\circ \\tau : \\PA + \\Con_{\\sigma_S}(S) \\to S$ induced by any witness $\\tau$ of $(\\Pi_{3\\text{-max}, S, n})$ is a classical first-order relative interpretation --- or, for intuitionistic, linear, or type-theoretic systems in $\\RS$ (such as $\\MLTT$, $\\CIC$, $\\HoTT$, $\\mathsf{ILL}_{\\mathsf{PA}}$, $\\mathsf{HA}+\\mathsf{MP}$, or topos internal languages from \\S\\ref{sec:rs}), is equipped with an explicit negative translation $(\\cdot)^N$ of classical first-order arithmetic into $S$ together with a primitive-recursive proof-translation (verifiable in $\\PA$) sending classical first-order derivations of $0 = 1$ in the arithmetic pullback to derivations of $\\bot$ in $S$. Then for \\emph{every} faithful subtheory inclusion $\\iota_F : F \\hookrightarrow S$ (without assuming slice-conservativity of $\\Syn(\\iota_F)$, and even if $(\\Pi_{4, S, n})$ is omitted or punctured to exclude self-equivalences), the generative pair $(F_S) \\wedge (\\Pi_{3\\text{-max}, S, n})$ is inconsistent.\n\\end{enumerate}\nIn particular, across all $(S, n)$ in the scope of (i) or (ii), no object $X$ satisfies $(F_S) \\wedge (\\Pi_{4, S, n}) \\wedge (\\Pi_{3\\text{-max}, S, n})$.\n\\end{theorem}",
-        "sha256": "92e3e64ddcdf9ad08ea315db8889bb6a3520b6644ecd990e293fec3503961006"
+        "start": 83187,
+        "end": 85403,
+        "quote": "\\begin{theorem}[Boundary Lemma: emptiness of $\\LAbs^{\\mathrm{AFN}}$; AFN-T $(\\alpha)$-part]\\label{thm:afnt-alpha}\nLet $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, and let $X$ be a pointed $(\\infty, n)$-categorical object satisfying $(F_S)$ via $\\iota_F : F \\hookrightarrow S$ and $(\\Syn(F), [\\phi_X]_F) \\simeq_{(\\infty, n)} X$:\n\\begin{enumerate}[nosep,label=(\\roman*)]\n\\item \\emph{Direct / slice-conservative mechanism $(\\alpha_0)$}: whenever the $(F_S)$-presentation is direct or slice-conservative as in Definition~\\ref{def:F}, already the sub-pair $(F_S) \\wedge (\\Pi_{4, S, n})$ is inconsistent (for every $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, without further hypotheses).\n\\item \\emph{Strong diagonal anti-absoluteness $(\\alpha_{\\mathrm{diag}})$}: suppose in addition that (a) the r.e.\\ axiom set of $S$ is fixed by a canonical $\\Sigma_1$-binumeration $\\sigma_S$ in $\\mathsf{Q}$ (stronger than bare (R4), determining the canonical $\\Pi_1^0$ consistency sentence $\\Con_{\\sigma_S}(S)$), and (b) the composite interpretation $J := \\iota_F \\circ \\tau : \\PA + \\Con_{\\sigma_S}(S) \\to S$ induced by any witness $\\tau$ of $(\\Pi_{3\\text{-max}, S, n})$ is a classical first-order relative interpretation --- or, for intuitionistic, linear, or type-theoretic systems in $\\RS$ (such as $\\MLTT$, $\\CIC$, $\\HoTT$, $\\mathsf{ILL}_{\\mathsf{PA}}$, $\\mathsf{HA}+\\mathsf{MP}$, or topos internal languages from \\S\\ref{sec:rs}), is equipped with an explicit negative translation $(\\cdot)^N$ of classical first-order arithmetic into $S$ together with a primitive-recursive proof-translation (verifiable in $\\PA$) sending classical first-order derivations of $0 = 1$ in the arithmetic pullback to derivations of $\\bot$ in $S$. Then for \\emph{every} faithful subtheory inclusion $\\iota_F : F \\hookrightarrow S$ (without assuming slice-conservativity of $\\Syn(\\iota_F)$, and even if $(\\Pi_{4, S, n})$ is omitted or punctured to exclude self-equivalences), the generative pair $(F_S) \\wedge (\\Pi_{3\\text{-max}, S, n})$ is inconsistent.\n\\end{enumerate}\nIn particular, across all $(S, n)$ in the scope of (i) or (ii), no object $X$ satisfies $(F_S) \\wedge (\\Pi_{4, S, n}) \\wedge (\\Pi_{3\\text{-max}, S, n})$.\n\\end{theorem}",
+        "sha256": "02a48fd5c366417dd750fe23a8e5c0599d0967fb0a499d9abc3de7b9d2bc6040"
+      },
+      {
+        "anchor": "lem:lawvere-2",
+        "start": 360886,
+        "end": 361229,
+        "quote": "\\begin{lemma}[Lawvere fixed-point, $2$-categorical]\\label{lem:lawvere-2}\nLet $\\cC$ be a $2$-cartesian closed category. In its category of $1$-morphisms modulo invertible $2$-cells, suppose $e:A\\to Y^A$ is weakly point-surjective. For every $f:Y\\to Y$ there are a point $y:1\\to Y$ and an invertible $2$-cell $f\\circ y\\Rightarrow y$.\n\\end{lemma}",
+        "sha256": "01d9c59f4cff52f3bc561023d92663df82a412235224ef5a3d4270718afbbe97"
       },
       {
         "anchor": "lem:lawvere-inf",
-        "start": 359453,
-        "end": 359770,
-        "quote": "\\begin{lemma}[Conditional Lawvere result in a homotopy category]\\label{lem:lawvere-inf}\nLet a chosen higher-categorical model have a cartesian closed homotopy category $h\\cC$. Suppose $e:A\\to Y^A$ is weakly point-surjective in $h\\cC$. Then every endomorphism $f:Y\\to Y$ has a fixed global point in $h\\cC$.\n\\end{lemma}",
-        "sha256": "f879ae0c755df9b7abad5f5383e40272308ca64969a07d35c385c560511fda35"
+        "start": 361460,
+        "end": 362273,
+        "quote": "\\begin{lemma}[Conditional Lawvere result in a homotopy category]\\label{lem:lawvere-inf}\nLet a chosen higher-categorical model have a cartesian closed homotopy category $h\\cC$. Suppose $e:A\\to Y^A$ is weakly point-surjective in $h\\cC$. Then every endomorphism $f:Y\\to Y$ has a fixed global point in $h\\cC$.\n\\end{lemma}\n\\begin{proof}\nWrite $E:A\\times A\\to Y$ for the uncurried evaluation and $\\delta=\\langle\\id_A,\\id_A\\rangle$. Apply weak point-surjectivity to $g=f\\circ E\\circ\\delta$. It gives $a_0:1\\to A$ with $E\\langle a_0,x\\rangle=gx$ for every point $x$. Taking $x=a_0$ and using $\\delta a_0=\\langle a_0,a_0\\rangle$ gives $y_0=f y_0$ for $y_0=E\\langle a_0,a_0\\rangle$. The ordinary categorical implication, including this use of the existential witness, is checked in \\texttt{proofs/Lawvere.lean}.\n\\end{proof}",
+        "sha256": "edd6829b3379d9b9938e06d2045b495b0c3b1e55a6f5fe4b067f332d28a5587b"
       },
       {
         "anchor": "thm:dual-afnt",
-        "start": 309200,
-        "end": 311059,
-        "quote": "\\begin{theorem}[Dual Boundary Lemma; Dual-AFN-T $(\\alpha)$-part]\\label{thm:dual-afnt}\nLet $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, and let $(F, \\cC, \\iota, r) \\in \\cE$ satisfy $(\\tilde{F}_S)$ via faithful relative interpretations $\\iota_F : F \\hookrightarrow F' \\hookrightarrow S$:\n\\begin{enumerate}[nosep,label=(\\roman*)]\n\\item \\emph{Direct / syntactically conservative retraction branch}: whenever the presentation satisfies hypotheses (i)--(iii) of Lemma~\\ref{lem:SS-membership-E} (requiring global syntactic conservativity $\\Syn(\\iota_F)$ as well as ambient $\\cC \\in \\cS_S$ and explicit $S$-definable retraction data $r \\dashv \\iota$), already the sub-pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n})$ is inconsistent.\n\\item \\emph{General diagonal branch}: whenever $S$ satisfies the canonical $\\Sigma_1$-binumeration and classical relative (or negative-translation plus primitive-recursive proof-translation) hypotheses (a)--(b) of Theorem~\\ref{thm:afnt-alpha}~(ii), the receptive pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$ is inconsistent for \\emph{every} faithful relative interpretation $F \\hookrightarrow F' \\hookrightarrow S$ (without assuming syntactic conservativity, without invoking Lemma~\\ref{lem:SS-membership-E}, and independently of the localization hypotheses of Theorem~\\ref{thm:ac-oc-duality}).\n\\end{enumerate}\nIn particular, across all $(S, n)$ and pointed reflective enactments $(F, \\cC, \\iota, r)$ satisfying either branch~\\textup{(i)} (including the ambient-category and $S$-definable retraction hypotheses \\textup{(i)--(iii)} of Lemma~\\ref{lem:SS-membership-E}) or branch~\\textup{(ii)} (hypotheses \\textup{(a)--(b)} of Theorem~\\ref{thm:afnt-alpha}~(ii)), no pointed reflective enactment satisfies $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n}) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$.\n\\end{theorem}",
-        "sha256": "78e8ffee472cfe8f7b0fe5b0c143b6b863be9ee988881eb46cb152414ab5de78"
+        "start": 311030,
+        "end": 312915,
+        "quote": "\\begin{theorem}[Dual Boundary Lemma; Dual-AFN-T $(\\alpha)$-part]\\label{thm:dual-afnt}\nLet $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, and let $(F, \\cC, \\iota, r) \\in \\cE$ satisfy $(\\tilde{F}_S)$ via faithful relative interpretations $\\iota_F : F \\hookrightarrow F' \\hookrightarrow S$:\n\\begin{enumerate}[nosep,label=(\\roman*)]\n\\item \\emph{Direct / syntactically conservative retraction branch}: whenever the presentation satisfies hypotheses (i)--(iii) of Lemma~\\ref{lem:SS-membership-E} (requiring global syntactic conservativity $\\Syn(\\iota_F)$, the local target or the lifted construction of the given quadruple, and its $S$-definable retraction), already the sub-pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n})$ is inconsistent.\n\\item \\emph{General diagonal branch}: whenever $S$ satisfies the canonical $\\Sigma_1$-binumeration and classical relative (or negative-translation plus primitive-recursive proof-translation) hypotheses (a)--(b) of Theorem~\\ref{thm:afnt-alpha}~(ii), the receptive pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$ is inconsistent for \\emph{every} faithful relative interpretation $F \\hookrightarrow F' \\hookrightarrow S$ (without assuming syntactic conservativity, without invoking Lemma~\\ref{lem:SS-membership-E}, and independently of the localization hypotheses of Theorem~\\ref{thm:ac-oc-duality}).\n\\end{enumerate}\nIn particular, across all $(S, n)$ and pointed reflective enactments $(F, \\cC, \\iota, r)$ satisfying either branch~\\textup{(i)} (including the local-target or lifted-construction and $S$-definable retraction hypotheses \\textup{(i)--(iii)} of Lemma~\\ref{lem:SS-membership-E}) or branch~\\textup{(ii)} (hypotheses \\textup{(a)--(b)} of Theorem~\\ref{thm:afnt-alpha}~(ii)), no pointed reflective enactment satisfies $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n}) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$.\n\\end{theorem}",
+        "sha256": "fa5dbfa757f5d014d8982501a63f85e6afa5f400e1f1f0c32afa675af4afbb9a"
       }
     ]
   },
@@ -31,24 +38,36 @@
     {
       "path": "proofs/afnt-alpha-id/alpha_zero.vr",
       "declaration": "afnt_alpha_zero_id_refutation",
-      "sha256": "db583982ce3420d8086a6f4a44e06f83eeb6c70bd9400ec16cb22a6f068f7331"
+      "sha256": "db583982ce3420d8086a6f4a44e06f83eeb6c70bd9400ec16cb22a6f068f7331",
+      "source_anchors": [
+        "thm:afnt-alpha"
+      ]
     },
     {
       "path": "proofs/afnt-alpha-id/lawvere_fp.vr",
       "declaration": "lawvere_diagonal_fixed_point",
-      "sha256": "6467f4a5cabf7602dfd870443337caac501bffdff1e2819b4e0c924f10b0bdd2"
+      "sha256": "8837c10123025165db34c40099ccb39aa65a2dbbe306698938eee9e3e4b08715",
+      "source_anchors": [
+        "lem:lawvere-2",
+        "lem:lawvere-inf"
+      ]
     },
     {
       "path": "proofs/afnt-alpha-id/route1a_retraction.vr",
       "declaration": "dual_afnt_route1a_retraction_refutation",
-      "sha256": "7226924f0eb04887d450e56d6df7bccfa42c29a403d64c5efeb1148454d4f4e3"
+      "sha256": "7226924f0eb04887d450e56d6df7bccfa42c29a403d64c5efeb1148454d4f4e3",
+      "source_anchors": [
+        "thm:dual-afnt"
+      ]
     }
   ],
-  "scope": "direct/slice-conservative (alpha_0) id_X refutation, Lawvere diagonal fixed-point, and Dual-AFN-T Route 1a retraction refutation in closed Pi/Id",
+  "scope": "Final self-comparison subcase with supplied membership and witness for the direct AFN-T and dual routes, and the final Lawvere equality with a chosen point and specialized path hypotheses.",
   "review": "proofs/afnt-alpha-id/correspondence.txt",
-  "review_sha256": "8a7ac3a5465a651fc78492ae5a4611b9bf232c09e164c194582cd5d696167abd",
+  "review_sha256": "996cd3b55e9934a48de137814fd8aac1b4894d49b94186c314f6ede2ec84b728",
   "prose_alignment": "human_review_required; exact paper fragment hashes verified without modifying paper.tex",
   "not_covered": [
+    "Transport to a distinct proper-subtheory target and construction of enactment membership or reflector data",
+    "Derivation of the diagonal representative from weak point-surjectivity within the Verum source term (formalized separately in proofs/Lawvere.lean)",
     "AFNT-alpha (alpha_diag) via PA + Con(S) and Feferman-Pudlak Second Incompleteness",
     "Dual-AFN-T (ii) general diagonal branch",
     "full (infty, n)-categorical equivalence and slice-conservativity",

@@ -27,8 +27,7 @@ public theorem lawvere_diagonal_fixed_point(
         comp(t, prod_aa, y, pair_aa, eval_map),
         comp(t, a, y, a0, comp(a, prod_aa, y, diag, comp(prod_aa, y, y, eval_map, f)))
     )
-): Path<hom(t, y)>(
-    comp(t, y, y, comp(t, prod_aa, y, pair_aa, eval_map), f),
-    comp(t, prod_aa, y, pair_aa, eval_map)
-)
+):
+    comp(t, y, y, comp(t, prod_aa, y, pair_aa, eval_map), f)
+    == comp(t, prod_aa, y, pair_aa, eval_map)
 proof by rewrite(h_assoc1); induction h_diag_pt; rewrite(h_assoc2); rewrite < h_surj; reflexivity;

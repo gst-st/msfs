@@ -1,0 +1,313 @@
+{
+  "profile": "msfs-afnt-source-replay/1",
+  "checker_binary_sha256": "ad9f316984d978541894a20aac197a8fc50dc4adf71d37ece48eb43898c78e00",
+  "paper_sha256": "62e8327a6fa18464a967d016eee20f66b21274454daba7b75486d68658c44b08",
+  "correspondence": {
+    "paper_sha256_matched": true,
+    "paper_offset_matched": true,
+    "fragments_verified": [
+      "thm:afnt-alpha",
+      "lem:lawvere-2",
+      "lem:lawvere-inf",
+      "thm:dual-afnt"
+    ],
+    "declaration_anchors": {
+      "afnt_alpha_zero_id_refutation": [
+        "thm:afnt-alpha"
+      ],
+      "lawvere_diagonal_fixed_point": [
+        "lem:lawvere-2",
+        "lem:lawvere-inf"
+      ],
+      "dual_afnt_route1a_retraction_refutation": [
+        "thm:dual-afnt"
+      ]
+    },
+    "formalizations_verified": [
+      "afnt_alpha_zero_id_refutation",
+      "lawvere_diagonal_fixed_point",
+      "dual_afnt_route1a_retraction_refutation"
+    ]
+  },
+  "cases": [
+    {
+      "declaration": "afnt_alpha_zero_id_refutation",
+      "universe": 0,
+      "source_sha256": "db583982ce3420d8086a6f4a44e06f83eeb6c70bd9400ec16cb22a6f068f7331",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4(x, hx, id_x))",
+        "replacement": "exact(x)",
+        "sha256": "1dc5a2b9b4f70dbbb77be5a4cf17d1a5037151ea09c1f665ed7155bfb172fd2b",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(7) }"
+        }
+      }
+    },
+    {
+      "declaration": "afnt_alpha_zero_id_refutation",
+      "universe": 1,
+      "source_sha256": "3c81d6045844782e299dec327bccb1654f8c82ab52b2a7b86e9fa304ef4eb3d0",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4(x, hx, id_x))",
+        "replacement": "exact(x)",
+        "sha256": "ada1715fd13cf39e603fafe6501f9ec97fdc59d92e23f55fa1b967128ca3e1e3",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(7) }"
+        }
+      }
+    },
+    {
+      "declaration": "afnt_alpha_zero_id_refutation",
+      "universe": 2,
+      "source_sha256": "8f14dcab1aa935f8ad76ac6ceca9934b664f0893719958f06f9737f7d5deefda",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4(x, hx, id_x))",
+        "replacement": "exact(x)",
+        "sha256": "31e1b7a81b6b139be33bf99b1b11438ea2c0aa8fd860d5b5e747c02b32608426",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(7) }"
+        }
+      }
+    },
+    {
+      "declaration": "lawvere_diagonal_fixed_point",
+      "universe": 0,
+      "source_sha256": "8837c10123025165db34c40099ccb39aa65a2dbbe306698938eee9e3e4b08715",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "rewrite(h_assoc1);",
+        "replacement": "rewrite < h_assoc1;",
+        "sha256": "d20dc25f327984e69192e54c214345ddb5f26516b92de0e1c5cf0e2c91abda78",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "lawvere_diagonal_fixed_point",
+      "universe": 1,
+      "source_sha256": "f9d3909c61446fc1f057a543f2e7ce96da60808ba6455b3a87ea22aecbe69388",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "rewrite(h_assoc1);",
+        "replacement": "rewrite < h_assoc1;",
+        "sha256": "226e4fef1070996e2558c2bf08aa9df383a3386068b58c512ac7a7ce8350b2ec",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "lawvere_diagonal_fixed_point",
+      "universe": 2,
+      "source_sha256": "e74dd0a4a2f888b965b981db5731010cf99504af35b35ba2d7284ade11de1da0",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "rewrite(h_assoc1);",
+        "replacement": "rewrite < h_assoc1;",
+        "sha256": "11b09d8e99f017934f9c0d4658dc01f1a7513d650def3d6471b4f5243ff0e067",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "dual_afnt_route1a_retraction_refutation",
+      "universe": 0,
+      "source_sha256": "7226924f0eb04887d450e56d6df7bccfa42c29a403d64c5efeb1148454d4f4e3",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4_tilde(e, id_e, in_sse, id_equiv))",
+        "replacement": "exact(e)",
+        "sha256": "1f865777002ee2ff3b0bd9b4016d559c2ad31dd9192d915de2485de10ebad099",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(9) }"
+        }
+      }
+    },
+    {
+      "declaration": "dual_afnt_route1a_retraction_refutation",
+      "universe": 1,
+      "source_sha256": "9e85236a921e165b0dcb7e3756b08c88936492c8d495654702aae8180233f915",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4_tilde(e, id_e, in_sse, id_equiv))",
+        "replacement": "exact(e)",
+        "sha256": "19f348235d6378a27dfd0a1f56d7636948dd1ccb3f271e8ac919f241a08a3ea7",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(9) }"
+        }
+      }
+    },
+    {
+      "declaration": "dual_afnt_route1a_retraction_refutation",
+      "universe": 2,
+      "source_sha256": "be6c8467259bae4fd9430faa43394de4d43c013d23778c4daca73cafc35e19ba",
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "exact_independent_oracle": true,
+      "mutation": {
+        "original": "exact(naive_pi4_tilde(e, id_e, in_sse, id_equiv))",
+        "replacement": "exact(e)",
+        "sha256": "4f3ded6b6c17cbec7d2ab4dce0c1e451bf628f0e5d2937ea2fb4c593439accd1",
+        "status": "rejected",
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Var(1), actual: Var(9) }"
+        }
+      }
+    }
+  ]
+}

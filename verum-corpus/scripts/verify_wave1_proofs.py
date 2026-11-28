@@ -93,6 +93,21 @@ def compile_named(term, scope=()):
     raise ValueError(f"unknown AST node {kind!r}")
 
 
+def name_term(term, scope):
+    """Restore names after kernel inference, using fresh names for bound variables."""
+    kind, *args = term
+    if kind == "Var":
+        return V(scope[-1 - args[0]])
+    if kind == "Universe":
+        return U(args[0])
+    if kind in ("Pi", "Lam"):
+        binder = f"#bound{len(scope)}"  # Outside the source identifier alphabet.
+        build = Pi if kind == "Pi" else Lam
+        return build(binder, name_term(args[0], scope), name_term(args[1], (*scope, binder)))
+    constructors = {"App": App, "Id": Id, "Refl": Refl, "J": J, "IdElim": IdElim}
+    return constructors[kind](*(name_term(arg, scope) for arg in args))
+
+
 def shift(term, amount, cutoff=0):
     k = term[0]
     if k == "Var":
@@ -278,7 +293,7 @@ _TOKEN_RE = re.compile(
     r"\s*(?:"
     r"//[^\n]*"
     r"|/\*.*?\*/"
-    r"|(->|[()<>,.:;])"
+    r"|(->|==|[()<>,.:;])"
     r"|([A-Za-z_][A-Za-z0-9_]*)"
     r")",
     re.S,
@@ -351,6 +366,16 @@ class VrParser:
                 self.expect("SYM", ",")
         self.expect("SYM", ":")
         ret_ty = self.parse_type_expr()
+        if self.match("SYM", "=="):
+            lhs = ret_ty
+            rhs = self.parse_term_expr()
+            scope, context = (), ()
+            for binder, domain in params:
+                context += (compile_named(domain, scope),)
+                scope += (binder,)
+            carrier = infer(context, compile_named(lhs, scope))
+            check(context, compile_named(rhs, scope), carrier)
+            ret_ty = Id(name_term(carrier, scope), lhs, rhs)
         self.expect("IDENT", "proof")
         self.expect("IDENT", "by")
         tactics = self.parse_tactic_seq()
@@ -1042,6 +1067,13 @@ def verify_correspondence(root: Path, strict_paper_sha: bool = False):
     if sha256_bytes(review_path.read_bytes()) != manifest["review_sha256"]:
         raise RuntimeError("correspondence.txt SHA-256 mismatch")
 
+    anchors = {fragment["anchor"] for fragment in manifest["source"]["fragments"]}
+    links = {item["declaration"]: item["source_anchors"] for item in manifest["formalizations"]}
+    if any(not source_anchors for source_anchors in links.values()):
+        raise RuntimeError("Formalization has no source anchors")
+    if {anchor for source_anchors in links.values() for anchor in source_anchors} != anchors:
+        raise RuntimeError("Formalization links do not cover the recorded paper fragments")
+
     for item in manifest["formalizations"]:
         fpath = root / item["path"]
         data = fpath.read_bytes()
@@ -1081,6 +1113,7 @@ def verify_correspondence(root: Path, strict_paper_sha: bool = False):
         "paper_sha256_matched": paper_sha_matched,
         "paper_offset_matched": offset_matches,
         "fragments_verified": [f["anchor"] for f in manifest["source"]["fragments"]],
+        "declaration_anchors": links,
         "formalizations_verified": [f["declaration"] for f in manifest["formalizations"]],
     }
 

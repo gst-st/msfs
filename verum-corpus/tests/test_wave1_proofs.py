@@ -51,6 +51,14 @@ class Wave1ProofsTests(unittest.TestCase):
         with self.assertRaises(verify_mod.TypeCheckError):
             verify_mod.parse_and_compile_vr_text(mut_rw, level=0)
 
+        # The expression-form equality infers the same carrier as the explicit Path.
+        source = "public theorem t(a: Type, x: a, y: a, h: Path<a>(x, y)): x == y proof by exact(h);"
+        explicit = source.replace(": x == y proof", ": Path<a>(x, y) proof")
+        self.assertEqual(verify_mod.parse_and_compile_vr_text(source),
+                         verify_mod.parse_and_compile_vr_text(explicit))
+        with self.assertRaises(verify_mod.TypeCheckError):
+            verify_mod.parse_and_compile_vr_text(source.replace("x == y", "x == a"))
+
     def test_track_b_kernel_soundness_regressions(self):
         V = verify_mod.V
         U = verify_mod.U
@@ -89,8 +97,13 @@ class Wave1ProofsTests(unittest.TestCase):
         corr = verify_mod.verify_correspondence(ROOT, strict_paper_sha=False)
         self.assertEqual(
             set(corr["fragments_verified"]),
-            {"thm:afnt-alpha", "lem:lawvere-inf", "thm:dual-afnt"},
+            {"thm:afnt-alpha", "lem:lawvere-2", "lem:lawvere-inf", "thm:dual-afnt"},
         )
+        self.assertEqual(corr["declaration_anchors"], {
+            "afnt_alpha_zero_id_refutation": ["thm:afnt-alpha"],
+            "lawvere_diagonal_fixed_point": ["lem:lawvere-2", "lem:lawvere-inf"],
+            "dual_afnt_route1a_retraction_refutation": ["thm:dual-afnt"],
+        })
         self.assertEqual(
             corr["formalizations_verified"],
             [

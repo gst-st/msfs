@@ -6,7 +6,7 @@ Source-correspondence review. The paper has not been changed to fit the proof.
 
 Repository: /Users/taaliman/projects/oldman/math-msfs
 Source: paper-en/paper.tex
-Anchor: lem:SS-membership, lines 458--463 of the audited revision.
+Anchor: lem:SS-membership. The manifest binds the quotation to its UTF-8 byte range.
 
 Original statement:
   If X is a formally S-definable object -- meaning X is specified by a
@@ -14,18 +14,18 @@ Original statement:
   X belongs to S_S.
 
 Load-bearing source definitions:
-  * Convention conv:notation, line 187: an object presented by phi_X is
+  * Convention conv:notation: an object presented by phi_X is
     represented as the pointing (Syn(S), [phi_X]).
-  * Definition def:strcat, line 203, repeats the pointing convention.
-  * Definition def:SS, line 440: the local base explicitly includes every
+  * Definition def:strcat, repeats the pointing convention.
+  * Definition def:SS: the local base explicitly includes every
     (Syn(S), X) for X an object of Syn(S), in addition to model pointings.
-  * Definition def:SS, line 453: S_S is local union global.
-  * The actual proof at line 463 introduces the syntactic local branch.
+  * Definition def:SS: S_S is local union global.
+  * The proof of lem:SS-membership introduces the syntactic local branch.
 
 This verification concerns exactly that representation-level inclusion.
 It neither assumes nor verifies the subsequent proper-subtheory claim in
-parentheses at line 463. In particular, it does not assert that the F-3
-equivalence Syn(F)[phi_X] equivalent to X at lines 485--490 induces literal
+parentheses in the proof of lem:SS-membership. In particular, it does not assert that the F-3
+equivalence Syn(F)[phi_X] equivalent to X in def:F induces literal
 membership of a semantic X in the syntactic local base over S.
 
 2. Universe-correct mathematical formula
@@ -115,10 +115,10 @@ Do not attach this certificate as complete proof of:
   any full closure, accessibility, universe-size, categoricity, or stabilization
   assertion.
 
-Specifically, Syn(F)[phi] belongs to the local syntax over F, whereas def:SS
-for S lists syntax over S and models of S. The interpretation Syn(F)->Syn(S)
-from a subtheory inclusion is not, without further hypotheses, an equivalence
-onto its image. An axiom supplying this bridge would not close the source gap.
+For a proper inclusion F -> S the translated formula gives a local object
+Y over S. The comparison from X to Y uses the chosen presentation equivalence
+and the slice action of Syn(F) -> Syn(S). The two certificates here use the
+syntactic presentation over S itself.
 
 5. Reproducible evidence
 
@@ -131,15 +131,13 @@ the statement from the complete telescope and repeats native replay. Corrupted
 proofs must be rejected. Exact source quotes/revisions survive archive restoration.
 The generated report records actual checker identities and executed checks.
 
-Update (2026-11-23): paper-en/paper.tex has been further tightened: Definition def:SS now specifies \cM \in U_2 and U_2-class size accurately (removing the global kappa_1-accessibility and U_2-smallness overclaims), Definition def:F aligns with pointed syntactic pairs (\Syn(F), [\phi_X]_F), and Theorem thm:afnt-alpha explicitly specifies the canonical Sigma_1-binumeration and classical / negative-translated relative proof-translation hypotheses for (\alpha_{diag}). The direct syntactic-branch membership of Lemma lem:SS-membership is unchanged; this portable Verum artifact continues to certify strictly the representation-level union introduction (A -> A \/ B \/ C) into the syntactic branch of \cS_S.
-
-Update (2026-11-28, Round 1 & Round 2 referee audits): Substantive source-correspondence re-review against the finalized revision of paper-en/paper.tex:
-  * Convention conv:notation describes \fM := \cF[\mathrm{gauge}^{-1}] precisely as a classifying 2-prestack / localized 2-category (reserving "2-stack" for an explicitly chosen Grothendieck topology with descent), and fixes the pointed-slice Morita-reducibility criterion \Phi/[\phi_X] (now aligned identically across def:strcat and def:pi4).
-  * Definition def:rs (R5a) separates U_1-carrier U_2-small model categories Mod_{D_S}^{U_1}(S) from U_2-carrier U_2-classes Mod_{D_S}^{U_2}(S).
-  * Definition def:SS and Lemma lem:SS-membership are textually unchanged in their local-union introduction rule: (\Syn(S), [\phi_X]) lies directly in \cS_S^{local} \subseteq \cS_S.
-  * Both formalizations (witness.vr, formal.vr) remain completely unchanged (same SHA-256) and continue to certify strictly the representation-level union introduction (A -> A \/ B \/ C) into the syntactic branch of \cS_S, without claiming pointed-slice equivalence, subtheory transport, or global closure.
-
-Update (2026-11-28, Round 3 referee audit): Substantive source-correspondence re-review against finalized paper-en/paper.tex:
-  * Convention `conv:notation` now states accurately that equivalence on the full subcategory generated by `[\phi_X]` is incomparable in general with the pointed-slice criterion `\Phi/[\phi_X]` (citing both `U : FinSet_* -> FinSet` and `B(Z/2Z) -> 1`).
-  * Definition `def:strcat`, `(R5b)`, and Definition `def:SS` distinguish semantic models `M |= S` from their ambient target categories `\mathcal{V}_M \in StrCat_{S, n}` (`Set_{U_1}`, `Def_0(M)`, or topos/higher-categorical `\cM`), with `ev_M : Syn_{D_S}(S) -> \mathcal{V}_M`; the syntactic branch `{(Syn(S), X) : X \in Ob(Syn(S))}` of `\cS_S^{local}` and Lemma `lem:SS-membership` remain completely unchanged.
-  * Both formalizations (`witness.vr`, `formal.vr`) remain unchanged (same SHA-256) and continue to certify strictly the representation-level union introduction (`A -> A \/ B \/ C`); external native replay is reproducible on archived worker `7db79af3` + Noesis `93dcd7ae` (failing Noesis check with newer worker `ad9f3169`), while `verum-source-replay`/`noesis` binaries are absent from PATH in this workspace.
+The archived worker with SHA-256
+7db79af310b345a56c9cdf7ae0733cfe12fec278971c4c0491c064b08e277b7a
+and Noesis with SHA-256
+93dcd7ae48900c8712894788de0e836ad791ccec03ac663dd626241572f282a5
+reproduce six native source/oracle matches, two typed source-mutation
+rejections, two level-0 proofs before and after archive restoration, and
+two Noesis mutation rejections. With worker ad9f3169 and this same Noesis,
+the six source checks and two negative controls succeed. Noesis then reports
+inconclusive with code source_worker_protocol on the first integrated check.
+The archive replay above uses the matching archived pair.

@@ -76,7 +76,9 @@ def noesis_cycle(binary, checker, manifest, paper, requests):
             query = {"type":"check_formal", "corpus":"msfs", "snapshot":stored["snapshot"],
                      "object":op["object"], "revision":stored["revision"]}
             checked = call(query)["formal"]
-            require(checked["status"] == "verified", "Noesis independent source replay failed")
+            if checked["status"] != "verified":
+                diagnostic = (checked.get("elaboration") or {}).get("diagnostic")
+                raise RuntimeError(f"Noesis {request['declaration']}: {checked['status']}, {diagnostic}")
             require(checked["source_alignment"] == "not_checked", "Prose was incorrectly certified")
             require(checked["dependency_semantics"] == "not_used", "Citation silently became a premise")
             require(checked["elaboration"]["report"]["source"]["sha256"] == sha(request["source"].encode()), "Wrong source checked")

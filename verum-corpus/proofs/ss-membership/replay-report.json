@@ -1,7 +1,7 @@
 {
   "profile": "msfs-source-replay/1",
-  "checker_binary_sha256": "bdea9a912043fdaa10da70d8d98a941563aaa00f68d8d4817eacc78185fdd166",
-  "noesis_binary_sha256": "247f7b52598dc7b2c4c59bb42855a410a9787c353adb9c70f50a38569bb06037",
+  "checker_binary_sha256": "7db79af310b345a56c9cdf7ae0733cfe12fec278971c4c0491c064b08e277b7a",
+  "noesis_binary_sha256": "93dcd7ae48900c8712894788de0e836ad791ccec03ac663dd626241572f282a5",
   "source_elaborations": [
     {
       "declaration": "ss_witness_membership",
@@ -15,7 +15,7 @@
           "sha256": "b9093128c671f885b9835dbcef137045dd91ce889e0d9991b4791a7aed057938"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -36,7 +36,7 @@
           "sha256": "e7b7a058a0fdc1c2fc90eb725bfe03ca295d54b7e145e6f848a2b4c8fe7275a0"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -57,7 +57,7 @@
           "sha256": "1c1f2f422e2618cf53bcf2a068f1ef3a5ff0c18d178807b156d3766431b333fb"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -78,7 +78,7 @@
           "sha256": "948f9564c915992ef019a8ead0658e46e1bd84ed91465de1fb950b26c183c522"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -99,7 +99,7 @@
           "sha256": "c6647b228efc335d28c72cca7af5cbcc1993089352e267b1bd069cff67b13a8b"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -120,7 +120,7 @@
           "sha256": "8d566aeb6716071e66fe2b9a8062d47e86ba1064a9e2e97a81e6a25af5ee4ab2"
         }
       },
-      "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+      "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
       "native": {
         "profile": "verum-native/1",
         "checker": "bac4d105a9f799f594e41fa27cb1e26084baf8183285ad193ab5175cfda1a7de",
@@ -154,7 +154,7 @@
     "legacy core.math marker axioms"
   ],
   "noesis": {
-    "source_sha256": "7be4a39fae1f0791b7da1e90c1e48d4ec723f581c1fdafbf178607e18b5b3590",
+    "source_sha256": "62e8327a6fa18464a967d016eee20f66b21274454daba7b75486d68658c44b08",
     "original_and_restored_proofs": 2,
     "proof_mutations_rejected": 2,
     "reports": [
@@ -256,7 +256,7 @@
               ]
             },
             "diagnostic": null,
-            "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+            "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
             "judgment": {
               "certificate": {
                 "claimed_type": {
@@ -1009,7 +1009,7 @@
           "blob": "666ecb80c136a98a38acbc835f4488f4d962fd3e13f4bb14a3992972c60aec99",
           "corpus": "msfs",
           "object": "proofs/ss_witness_membership.json",
-          "revision": "afe9bf80dd9c641a7e30516a20b7ad70abb1adc5c91afeb6acfbfd01ab9ddd20"
+          "revision": "4089e13a78efa1b4ec99349adc04f57d6be4d977a045c9fc193ec5e3fa24ec9b"
         }
       },
       {
@@ -1110,7 +1110,7 @@
               ]
             },
             "diagnostic": null,
-            "elaborator": "9b7199801724061c2aebef93b6ac4148d44b003666ef4aa27572a16689373440",
+            "elaborator": "6bb24efba9e7f24b9857ceb0c218e98cf2fd2ef58dc787b5da3a219324b042d2",
             "judgment": {
               "certificate": {
                 "claimed_type": {
@@ -1954,7 +1954,7 @@
           "blob": "3ec8659d99c8354d6740c5e197c5044f4bbd33ef985fbbd845e7fa700fb79eb2",
           "corpus": "msfs",
           "object": "proofs/ss_formal_membership.json",
-          "revision": "f9bf782cdde2be4f47a824d2d7c9a4766eb05cda5f73cf7ff6f8b9f4b40235c3"
+          "revision": "a1187a67214b738f68654e823a399cc156aecb063509728b4bf64fa567bd5d0e"
         }
       }
     ]
