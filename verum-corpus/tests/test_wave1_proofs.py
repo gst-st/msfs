@@ -89,7 +89,7 @@ class Wave1ProofsTests(unittest.TestCase):
         corr = verify_mod.verify_correspondence(ROOT, strict_paper_sha=False)
         self.assertEqual(
             set(corr["fragments_verified"]),
-            {"thm:afnt-alpha", "thm:dual-afnt"},
+            {"thm:afnt-alpha", "lem:lawvere-inf", "thm:dual-afnt"},
         )
         self.assertEqual(
             corr["formalizations_verified"],

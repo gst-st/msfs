@@ -11,7 +11,7 @@ Anchors:
     Part (i) — Direct / slice-conservative mechanism (\alpha_0):
     whenever the (F_S)-presentation is direct or slice-conservative,
     already the sub-pair (F_S) /\ (\Pi_{4, S, n}) is inconsistent via id_X.
-  * lem:lawvere-fp / Appendix A (Lawvere 1969 diagonal fixed-point theorem):
+  * lem:lawvere-2 / lem:lawvere-inf (Appendix A, Lawvere 1969 diagonal fixed-point theorem):
     if eval_map : A x A -> Y is weakly point-surjective, then every f : Y -> Y
     has a global fixed point y_0 = eval_map(pair(a_0, a_0)) satisfying y_0 ; f = y_0.
   * thm:dual-afnt (lines/bytes recorded in correspondence.json):
@@ -69,3 +69,19 @@ performed. Instead, `scripts/verify_wave1_proofs.py` independently verifies:
      well-formedness checking for the closed Pi/Id certificates;
   3. Structural correspondence with the finite Track A witnesses in
      src/theorems/msfs/wave1_*.vr.
+
+Update (2026-11-28, Round 1 & Round 2 referee audits): Substantive source-correspondence re-review against the finalized revision of paper-en/paper.tex:
+  * Definition def:rs (R5a) uses doctrine-preserving model functors Fun^{D_S}(Syn_{D_S}(S), V(U_1)) rather than Fun^{lex}, closing the terminal-object obstruction for classical first-order theories such as T_S = PA + Con_{sigma_S}(S) via Makkai--Reyes Boolean syntactic categories and separating U_1-carrier U_2-small model categories from U_2-carrier U_2-classes (Adamek--Rosicky Thm. 5.35 / Thm. 2.11).
+  * Definition def:strcat and Definition def:pi4 now align 100% with Convention conv:notation on pointed-slice Morita-reducibility (induced slice functor Phi/x), and Proposition prop:level-structure (iv) / Corollary cor:level6-empty-alpha / Corollary cor:level6-empty-cE state emptiness strictly for the AFN-T-scoped strata L_Abs^{AFN} and L_Abs^{E,AFN} (leaving the residual non-slice-conservative frontier (B-Q3.5) explicitly open).
+  * Exact Track B proof-term scope (unchanged .vr SHA-256):
+      - alpha_zero.vr certifies strictly the direct identity branch (Y = X, via id_X) of (alpha_0) in thm:afnt-alpha (i) — NOT a distinct proper-subtheory target Y;
+      - lawvere_fp.vr takes pre-chosen a0 and specialized equational witness h_surj as inputs to verify the concluding path-induction chain of lem:lawvere-2 / lem:lawvere-inf — NOT existential extraction of a0 from weak point-surjectivity;
+      - route1a_retraction.vr certifies strictly the direct identity branch (id_F, id_C) of Route 1a in thm:dual-afnt (i).
+  * Native replay status: external `verum-source-replay` and `noesis` binaries are absent from PATH in this workspace (`not_run_binary_absent`). External reviewer checks on matching vs. newer binary pairs confirmed full replay on `ss-membership` (archived pair `7db79af3` + Noesis `93dcd7ae`, while failing Noesis check with newer worker `ad9f3169`) and 6/9 on `afnt-alpha-id` (`alpha_zero` + `route1a_retraction` at levels 0..2 with 6/6 mutations rejected), while halting on `lawvere_fp.vr` with `unsupported_source_construct` on implicit `meta` arguments. The Python bidirectional Pi/Id kernel in `scripts/verify_wave1_proofs.py` verifies 9/9 certificates and rejects 16/16 negative controls across universe levels 0..2.
+  * The diagonal branch (alpha_diag) in part (ii) of thm:afnt-alpha and thm:dual-afnt remains explicitly outside this Track B scope.
+
+Update (2026-11-28, Round 3 referee audit): Substantive source-correspondence re-review and 1-to-1 manifest alignment against finalized paper-en/paper.tex:
+  * Added the third paper fragment `lem:lawvere-inf` to `correspondence.json` so all three `.vr` declarations (`alpha_zero.vr`, `lawvere_fp.vr`, `route1a_retraction.vr`) carry 1-to-1 anchored paper fragments (`thm:afnt-alpha`, `lem:lawvere-inf`, `thm:dual-afnt`).
+  * Theorem `thm:dual-afnt` (i) and Definition `def:SSE` (a) now explicitly require global syntactic conservativity of `Syn(\iota_F)` (together with ambient `\cC \in \cS_S` and explicit S-definable retraction `r \dashv \iota` of `lem:SS-membership-E` (i)-(iii)), and `thm:dual-afnt` / `cor:level6-empty-cE` state the dual scope explicitly (no longer equating it loosely to `thm:afnt-alpha`'s `(S, n)` scope alone).
+  * `thm:afnt-beta` (b) and `prop:proper-class` maintain the `\LAbs^{AFN}` scope strictly through every proof conclusion; `thm:horizontal` explicitly cites `\Phi = Syn(\iota_F) \circ e : X -> Y \in \cS_S^{local}`.
+  * All three `.vr` proof terms remain unchanged (same SHA-256) and continue to certify the exact direct-identity / path-induction cores documented above.
