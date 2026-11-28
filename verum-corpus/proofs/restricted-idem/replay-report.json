@@ -1,0 +1,714 @@
+{
+  "profile": "msfs-restricted-idem-source-replay/1",
+  "checker_binary_sha256": "ad9f316984d978541894a20aac197a8fc50dc4adf71d37ece48eb43898c78e00",
+  "source_sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+  "paper_sha256": "b2023873d7af5fe931c0347ec954ea64c172f09bce6601223800fd36ca5914c6",
+  "proposition_and_proof_sha256": "ce83b3ccc84c8a17dded192b9707979fd6963c95bea44c640a4e34026b7dc2f3",
+  "cases": [
+    {
+      "declaration": "minimal_point_representation",
+      "universe": 0,
+      "source": {
+        "sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+        "declaration": "minimal_point_representation",
+        "span": {
+          "start": 415,
+          "end": 953,
+          "sha256": "7133cb5e14e7b5da7a0f3de7b7a5ca21d6a2c776d4bb572b2df84eb7632844de"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "a79a84b7df6bd818eec2894d4fedaabd0d55e4c44405429b7350aba0899d4119",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(seed(x)), incoming)",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "71c64dd68ba2854940cabc526f5850f9a7a2a7d0317291435a542d1cc870b0d8",
+          "declaration": "minimal_point_representation",
+          "span": {
+            "start": 415,
+            "end": 928,
+            "sha256": "6f4592ae1ee45e2dbfd288e2da8450b92c3692a54eeea42a44eacf3e6fc6a824"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(7), Var(4)), App(Var(6), App(Var(5), Var(4)))), actual: App(App(Var(7), App(Var(6), App(Var(5), Var(4)))), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "minimal_point_unique_label",
+      "universe": 0,
+      "source": {
+        "sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+        "declaration": "minimal_point_unique_label",
+        "span": {
+          "start": 1098,
+          "end": 1728,
+          "sha256": "c259d29ba4bfab381f6b98d0d8c4e781b95cef53f460e0dcacb8df786e090f5f"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "fedad07858cc726e4c28ff23f495ff496dbd0786a2554caa3882f5ea32325893",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(c), second)",
+        "replacement": "second",
+        "source": {
+          "sha256": "b7025caa90f7d3b9770f27a65cb1afcd2dc0d8143fcfc1744d186986be784999",
+          "declaration": "minimal_point_unique_label",
+          "span": {
+            "start": 1098,
+            "end": 1709,
+            "sha256": "6c2a4fc0278f71779942a55c3eff6612777d5fe6eb7c8fcedb7c34047500a229"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), Var(5)), App(Var(8), Var(3))), actual: App(App(Var(10), App(Var(8), Var(3))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "predecessor_of_minimal_point",
+      "universe": 0,
+      "source": {
+        "sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+        "declaration": "predecessor_of_minimal_point",
+        "span": {
+          "start": 1881,
+          "end": 2401,
+          "sha256": "9facb18b1d7d0e2430e63e7ca5cdc073f51084260b2bbf0ac5c4c63fdc0b120c"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "807bb865943ad59deeb520b4fc191f83a0000a049ad3cbb961f12768588c9e8c",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "point_minimal(y, compose(y, x, point(b), incoming, in_point))",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "9a918ee4d95ed0b42d40fe375ef74b2b31a2c47c03d62ad1f1abdee576088c17",
+          "declaration": "predecessor_of_minimal_point",
+          "span": {
+            "start": 1881,
+            "end": 2348,
+            "sha256": "753e01cc735e89676b42894fc866c0068eb97850fa85bc58ed99a435f763bd55"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(5))), Var(1)), actual: App(App(Var(8), Var(1)), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_preserves_minimality",
+      "universe": 0,
+      "source": {
+        "sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+        "declaration": "comparison_preserves_minimality",
+        "span": {
+          "start": 2556,
+          "end": 3597,
+          "sha256": "4adb5ce0c88108c9f18b32cd6121f1f1a848b356da0d829af36a5e7485b93f5f"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "f75b6cf916258c2bd3e6056218d2dd0e94480c2387d9d210fa87f8fac105caac",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "right_arrow(y, left(x), incoming)",
+        "replacement": "inverse_unit",
+        "source": {
+          "sha256": "0f9f21d80c7b0fab3f3e9d64cc33a59d405c1842d6da1efdfdced809ef30c03b",
+          "declaration": "comparison_preserves_minimality",
+          "span": {
+            "start": 2556,
+            "end": 3576,
+            "sha256": "9fe6fcff6ad5df20448b6f7653e00b72249e8aec0be642490f403dd3ebaf00b3"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(13), App(Var(8), Var(4))), App(Var(8), App(Var(9), Var(5)))), actual: App(App(Var(13), App(Var(8), App(Var(9), Var(5)))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "covered_points_are_minimal",
+      "universe": 0,
+      "source": {
+        "sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
+        "declaration": "covered_points_are_minimal",
+        "span": {
+          "start": 3823,
+          "end": 4410,
+          "sha256": "e9cd190ad143240a6b85a0c9fc82639416ee3a5657efcd9a1a36f50c62507f9f"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "df35c6db4414ec0030ab82ef1bbc2676a89059672ff0f61de743d888745169f0",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "reverse_points(a, b, compose(point(a), x, point(b), seed_edge, incoming))",
+        "replacement": "compose(point(a), x, point(b), seed_edge, incoming)",
+        "source": {
+          "sha256": "ac80b1d8d56fd2184e3aeab1ab30d0d3208f9d477e497cb4898bedd189faa1f1",
+          "declaration": "covered_points_are_minimal",
+          "span": {
+            "start": 3823,
+            "end": 4388,
+            "sha256": "1c01629f08037df28e3e7356e919776dd4c18550615b339818a3014bad52fdd9"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(2))), App(Var(7), Var(3))), actual: App(App(Var(8), App(Var(7), Var(3))), App(Var(7), Var(2))) }"
+        }
+      }
+    },
+    {
+      "declaration": "minimal_point_representation",
+      "universe": 1,
+      "source": {
+        "sha256": "d5a81bd9afbc1e90456503b97923860d1eb7ea4699fe709ef20c6a4b00671a48",
+        "declaration": "minimal_point_representation",
+        "span": {
+          "start": 415,
+          "end": 968,
+          "sha256": "53803059eb69eec0379861c8ba5b31df9af80c714cf05e62164faebc07ea8b51"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "3e1ee1af83c93def9254f1c4a1785c10ccf8188ade6b1fbf23466289b317aeab",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(seed(x)), incoming)",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "bc2fa9f12b4e5426e609c0141367c43bfde0d5e881ea0b58d4b44d2990967b41",
+          "declaration": "minimal_point_representation",
+          "span": {
+            "start": 415,
+            "end": 943,
+            "sha256": "2161ad6b76bc3f77a228e5824b4b7e055896b19e73a58cb3fd7d8dc30a844402"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(7), Var(4)), App(Var(6), App(Var(5), Var(4)))), actual: App(App(Var(7), App(Var(6), App(Var(5), Var(4)))), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "minimal_point_unique_label",
+      "universe": 1,
+      "source": {
+        "sha256": "d5a81bd9afbc1e90456503b97923860d1eb7ea4699fe709ef20c6a4b00671a48",
+        "declaration": "minimal_point_unique_label",
+        "span": {
+          "start": 1113,
+          "end": 1755,
+          "sha256": "1b2cfb4144197f26a08c3fdc64a59ceee7ec46e36c238256be4c145dafa379c6"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "b907b5c145f7f9001f226b2d03d60c0e5c8c704bcf328794db354594fec378ec",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(c), second)",
+        "replacement": "second",
+        "source": {
+          "sha256": "f414ed387d271dd4e42bd8e687b9b251b7fd652d089ace50592fa6319ff047b1",
+          "declaration": "minimal_point_unique_label",
+          "span": {
+            "start": 1113,
+            "end": 1736,
+            "sha256": "c196043dca3a294c4d46fc86a008667466ba89dfd16a8d08a5e6a539fd15b6fc"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), Var(5)), App(Var(8), Var(3))), actual: App(App(Var(10), App(Var(8), Var(3))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "predecessor_of_minimal_point",
+      "universe": 1,
+      "source": {
+        "sha256": "d5a81bd9afbc1e90456503b97923860d1eb7ea4699fe709ef20c6a4b00671a48",
+        "declaration": "predecessor_of_minimal_point",
+        "span": {
+          "start": 1908,
+          "end": 2437,
+          "sha256": "fccc21c36756f717de03934be70f26f1d705a3211cda37492d3ca023f5ab0e32"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "3871a1aaf29726b7f53af509629b6292b7402bb2e94eb32757fa673e6df56f5b",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "point_minimal(y, compose(y, x, point(b), incoming, in_point))",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "5edfebf1a98b206f7b6b162ae99dd953ca8e0d16f5d119e60ddc63d25b72e93e",
+          "declaration": "predecessor_of_minimal_point",
+          "span": {
+            "start": 1908,
+            "end": 2384,
+            "sha256": "2fc268d43ca9024064f367d11a4ae990ad80b5657d0b198e77a0f233b7a4be2d"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(5))), Var(1)), actual: App(App(Var(8), Var(1)), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_preserves_minimality",
+      "universe": 1,
+      "source": {
+        "sha256": "d5a81bd9afbc1e90456503b97923860d1eb7ea4699fe709ef20c6a4b00671a48",
+        "declaration": "comparison_preserves_minimality",
+        "span": {
+          "start": 2592,
+          "end": 3645,
+          "sha256": "d02f7e92541b8cc0a05efabde31d3d91c5f32a44dcf998804b4f9575f11f70ef"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "f92bbcc990071c926e61eeb1cb33001ded351b9b796b29815839764d7a9405e7",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "right_arrow(y, left(x), incoming)",
+        "replacement": "inverse_unit",
+        "source": {
+          "sha256": "f9d5537f8a3e1bb3a50d0cd70143025cbfe106c9a852c821076fd1cc275f6a56",
+          "declaration": "comparison_preserves_minimality",
+          "span": {
+            "start": 2592,
+            "end": 3624,
+            "sha256": "33735b4e4511687c2917269d2fb6ed1f3c3682b5cfd732683f94dbc9b54e678d"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(13), App(Var(8), Var(4))), App(Var(8), App(Var(9), Var(5)))), actual: App(App(Var(13), App(Var(8), App(Var(9), Var(5)))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "covered_points_are_minimal",
+      "universe": 1,
+      "source": {
+        "sha256": "d5a81bd9afbc1e90456503b97923860d1eb7ea4699fe709ef20c6a4b00671a48",
+        "declaration": "covered_points_are_minimal",
+        "span": {
+          "start": 3871,
+          "end": 4467,
+          "sha256": "ac47f7e8676ea48a12db74162f0db006632c250db5ffa032a5bd51cd06f7a700"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "85c8dc1fbbd38506466eb4f3458cb3c2e99de5e35d37e80edf67e3f90a4a11c3",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "reverse_points(a, b, compose(point(a), x, point(b), seed_edge, incoming))",
+        "replacement": "compose(point(a), x, point(b), seed_edge, incoming)",
+        "source": {
+          "sha256": "df48a00fdeb5a7cb4c71da58ee4c18d4830c6649e39709acf0cb8716c9556068",
+          "declaration": "covered_points_are_minimal",
+          "span": {
+            "start": 3871,
+            "end": 4445,
+            "sha256": "209c1ee3cc8c91a689e958699c2cc3de3c42c44e47dacff1e50b0ed72ea42773"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(2))), App(Var(7), Var(3))), actual: App(App(Var(8), App(Var(7), Var(3))), App(Var(7), Var(2))) }"
+        }
+      }
+    },
+    {
+      "declaration": "minimal_point_representation",
+      "universe": 2,
+      "source": {
+        "sha256": "f1313fb0252992c07e9cb153871e7e8c0bc1373c4baed1ac61ae78b3015ac553",
+        "declaration": "minimal_point_representation",
+        "span": {
+          "start": 415,
+          "end": 968,
+          "sha256": "526918a449a64b7bb0fae53fac83169208daa7af82aef189598a558d4dd88afe"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "5be6bdbaf96c0f9d743cee7e5e6c4dfe2a20580d095bc48b4decaa961cf52bee",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(seed(x)), incoming)",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "5c871646afbf5d06d1a3fa99d13e6fbe21e83a845fd01a54480e132dfde090d2",
+          "declaration": "minimal_point_representation",
+          "span": {
+            "start": 415,
+            "end": 943,
+            "sha256": "451e8adc3b66d9ba8aa06b0af4d7e9c66060bf36f3c2e6de85fc5914a7b7a522"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(7), Var(4)), App(Var(6), App(Var(5), Var(4)))), actual: App(App(Var(7), App(Var(6), App(Var(5), Var(4)))), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "minimal_point_unique_label",
+      "universe": 2,
+      "source": {
+        "sha256": "f1313fb0252992c07e9cb153871e7e8c0bc1373c4baed1ac61ae78b3015ac553",
+        "declaration": "minimal_point_unique_label",
+        "span": {
+          "start": 1113,
+          "end": 1755,
+          "sha256": "4a3314fee901a0b9285b00d9c85c24351c59114020595f6e0437926079ee28a0"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "c1f4a078f66d1a2a803d33884eb4a7fc29f5168f4f82e76535fb11ca29eecf3e",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "minimal(point(c), second)",
+        "replacement": "second",
+        "source": {
+          "sha256": "bbc101a01a30d63ba67fe87cff26a342ed0b08e6cc9b74730289466930883776",
+          "declaration": "minimal_point_unique_label",
+          "span": {
+            "start": 1113,
+            "end": 1736,
+            "sha256": "1ddf731581037bd13f7a66990e779bb8df0132a1ab14060b8e5b94602b3ca06a"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), Var(5)), App(Var(8), Var(3))), actual: App(App(Var(10), App(Var(8), Var(3))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "predecessor_of_minimal_point",
+      "universe": 2,
+      "source": {
+        "sha256": "f1313fb0252992c07e9cb153871e7e8c0bc1373c4baed1ac61ae78b3015ac553",
+        "declaration": "predecessor_of_minimal_point",
+        "span": {
+          "start": 1908,
+          "end": 2437,
+          "sha256": "0eff1c9545fde3f5b4cb88cf86b4e9416e6901f5676fcb87c5243b1966fefe34"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "dd6e084d76984d739bb39b0e7a5a72799224b85045e6b14d559c8b0666b6f00e",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "point_minimal(y, compose(y, x, point(b), incoming, in_point))",
+        "replacement": "incoming",
+        "source": {
+          "sha256": "808fac1bca5690a27118dac0ca04147181decca496cc2eac4ed4d174c682bae5",
+          "declaration": "predecessor_of_minimal_point",
+          "span": {
+            "start": 1908,
+            "end": 2384,
+            "sha256": "7f07e1d9761269e0aedd6e8eac07b6ac74b2d033143b896f6edfaa8f8362343c"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(5))), Var(1)), actual: App(App(Var(8), Var(1)), Var(4)) }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_preserves_minimality",
+      "universe": 2,
+      "source": {
+        "sha256": "f1313fb0252992c07e9cb153871e7e8c0bc1373c4baed1ac61ae78b3015ac553",
+        "declaration": "comparison_preserves_minimality",
+        "span": {
+          "start": 2592,
+          "end": 3645,
+          "sha256": "d25992d6b47067d16c6dee9602677935620949a40ffd390e15a7f2d9d2652e82"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "a15997ea350fcf177198b023d2fa4bc8bc6f60ea1d9098832f0a777ea525ea56",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "right_arrow(y, left(x), incoming)",
+        "replacement": "inverse_unit",
+        "source": {
+          "sha256": "84135524a163ebdfea310ff1bdf396dd723987dcf418ba6a27c09ec3617fc303",
+          "declaration": "comparison_preserves_minimality",
+          "span": {
+            "start": 2592,
+            "end": 3624,
+            "sha256": "a6f60c9ab278592febd5716cbcf299f910b78237f4585e4bfd627862cc30bbd0"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(13), App(Var(8), Var(4))), App(Var(8), App(Var(9), Var(5)))), actual: App(App(Var(13), App(Var(8), App(Var(9), Var(5)))), Var(5)) }"
+        }
+      }
+    },
+    {
+      "declaration": "covered_points_are_minimal",
+      "universe": 2,
+      "source": {
+        "sha256": "f1313fb0252992c07e9cb153871e7e8c0bc1373c4baed1ac61ae78b3015ac553",
+        "declaration": "covered_points_are_minimal",
+        "span": {
+          "start": 3871,
+          "end": 4467,
+          "sha256": "93abe579b3003323461e49dd8ab8e91f585d4db278ffff79d365429107260bfb"
+        }
+      },
+      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "f19d5a8c338ded878bd64644f34617e21cd9695f703d12c484330fffc230717a",
+      "independent_typecheck": true,
+      "mutation": {
+        "original": "reverse_points(a, b, compose(point(a), x, point(b), seed_edge, incoming))",
+        "replacement": "compose(point(a), x, point(b), seed_edge, incoming)",
+        "source": {
+          "sha256": "e38ba06285eddd8a3036b97e9dac9f7aa7f822dee025d45f7040de38d49596e8",
+          "declaration": "covered_points_are_minimal",
+          "span": {
+            "start": 3871,
+            "end": 4445,
+            "sha256": "75999ab49c447bc08f78601afebd9a432997dad16acbcde5b90c30f3013672d3"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(8), App(Var(7), Var(2))), App(Var(7), Var(3))), actual: App(App(Var(8), App(Var(7), Var(3))), App(Var(7), Var(2))) }"
+        }
+      }
+    }
+  ]
+}

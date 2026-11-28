@@ -1,0 +1,82 @@
+// MSFS prop:restricted-idem-sites (i)-(ii).
+// The order-theoretic core of the comparison of restricted classifier sites.
+// reach(x,y) is evidence of an arrow x -> y. Minimality of x says that
+// every incoming arrow admits a return arrow; no inverse laws are required.
+
+// Every minimal x is mutually reachable with the selected point below it.
+// The continuation packages the two directions at the SAME label.
+public theorem minimal_point_representation(
+    obj: Type, label: Type,
+    reach: fn(obj, obj) -> Type,
+    point: fn(label) -> obj,
+    seed: fn(obj) -> label,
+    x: obj, incoming: reach(point(seed(x)), x),
+    minimal: fn<y: meta obj>(reach(y, x)) -> reach(x, y)
+): forall (r: Type).
+   forall (consume: fn<b: meta label>(reach(point(b), x), reach(x, point(b))) -> r). r
+proof = |r: Type|
+    |consume: fn<b: meta label>(reach(point(b), x), reach(x, point(b))) -> r|
+    consume(seed(x), incoming, minimal(point(seed(x)), incoming));
+
+// Two points below the same minimal x have equivalent labels. In the
+// classifier application a single point-to-point arrow compares labels.
+public theorem minimal_point_unique_label(
+    obj: Type, label: Type,
+    reach: fn(obj, obj) -> Type, same_label: fn(label, label) -> Type,
+    point: fn(label) -> obj,
+    compose: fn<a: meta obj, b: meta obj, c: meta obj>(reach(a, b), reach(b, c)) -> reach(a, c),
+    reflect_label: fn<b: meta label, c: meta label>(reach(point(b), point(c))) -> same_label(b, c),
+    x: obj, b: label, c: label,
+    first: reach(point(b), x), second: reach(point(c), x),
+    minimal: fn<y: meta obj>(reach(y, x)) -> reach(x, y)
+): same_label(b, c)
+proof = reflect_label(b, c, compose(point(b), x, point(c), first, minimal(point(c), second)));
+
+// Every predecessor of a minimal point is itself minimal. The single arrow
+// in_point suffices: point_minimal supplies all the needed return arrows.
+public theorem predecessor_of_minimal_point(
+    obj: Type, label: Type,
+    reach: fn(obj, obj) -> Type, point: fn(label) -> obj,
+    compose: fn<a: meta obj, b: meta obj, c: meta obj>(reach(a, b), reach(b, c)) -> reach(a, c),
+    b: label, x: obj,
+    in_point: reach(x, point(b)),
+    point_minimal: fn<y: meta obj>(reach(y, point(b))) -> reach(point(b), y),
+    y: obj, incoming: reach(y, x)
+): reach(x, y)
+proof = compose(x, point(b), y, in_point,
+    point_minimal(y, compose(y, x, point(b), incoming, in_point)));
+
+// A comparison with L,U and the indicated components sends minimal classes
+// to minimal classes. This is the direction used to compare the two stages.
+public theorem comparison_preserves_minimality(
+    source: Type, target: Type,
+    sreach: fn(source, source) -> Type, treach: fn(target, target) -> Type,
+    scomp: fn<a: meta source, b: meta source, c: meta source>(sreach(a, b), sreach(b, c)) -> sreach(a, c),
+    tcomp: fn<a: meta target, b: meta target, c: meta target>(treach(a, b), treach(b, c)) -> treach(a, c),
+    left: fn(source) -> target, right: fn(target) -> source,
+    left_arrow: fn<a: meta source, b: meta source>(sreach(a, b)) -> treach(left(a), left(b)),
+    right_arrow: fn<a: meta target, b: meta target>(treach(a, b)) -> sreach(right(a), right(b)),
+    x: source, y: target,
+    inverse_unit: sreach(right(left(x)), x), counit: treach(left(right(y)), y),
+    minimal: fn<z: meta source>(sreach(z, x)) -> sreach(x, z),
+    incoming: treach(y, left(x))
+): treach(left(x), y)
+proof = tcomp(left(x), left(right(y)), y,
+    left_arrow(x, right(y), minimal(right(y),
+        scomp(right(y), right(left(x)), x, right_arrow(y, left(x), incoming), inverse_unit))),
+    counit);
+
+// Let point(a) -> x be any point supplied below x. An arrow x -> point(b)
+// therefore gives point(a) -> point(b). If point-to-point arrows reverse,
+// chaining the reverse with point(a) -> x proves minimality of point(b).
+public theorem covered_points_are_minimal(
+    obj: Type, label: Type,
+    reach: fn(obj, obj) -> Type, point: fn(label) -> obj,
+    compose: fn<a: meta obj, b: meta obj, c: meta obj>(reach(a, b), reach(b, c)) -> reach(a, c),
+    reverse_points: fn<a: meta label, b: meta label>(reach(point(a), point(b))) -> reach(point(b), point(a)),
+    x: obj, a: label, b: label,
+    seed_edge: reach(point(a), x), incoming: reach(x, point(b))
+): reach(point(b), x)
+proof = compose(point(b), point(a), x,
+    reverse_points(a, b, compose(point(a), x, point(b), seed_edge, incoming)),
+    seed_edge);

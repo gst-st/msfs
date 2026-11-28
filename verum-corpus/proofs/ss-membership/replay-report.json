@@ -154,7 +154,7 @@
     "legacy core.math marker axioms"
   ],
   "noesis": {
-    "source_sha256": "62e8327a6fa18464a967d016eee20f66b21274454daba7b75486d68658c44b08",
+    "source_sha256": "b2023873d7af5fe931c0347ec954ea64c172f09bce6601223800fd36ca5914c6",
     "original_and_restored_proofs": 2,
     "proof_mutations_rejected": 2,
     "reports": [
@@ -1009,7 +1009,7 @@
           "blob": "666ecb80c136a98a38acbc835f4488f4d962fd3e13f4bb14a3992972c60aec99",
           "corpus": "msfs",
           "object": "proofs/ss_witness_membership.json",
-          "revision": "4089e13a78efa1b4ec99349adc04f57d6be4d977a045c9fc193ec5e3fa24ec9b"
+          "revision": "e834a69f51316404f2c827b20d1a02b42cdd20d0cce70f505029e3f94e4724f3"
         }
       },
       {
@@ -1954,7 +1954,7 @@
           "blob": "3ec8659d99c8354d6740c5e197c5044f4bbd33ef985fbbd845e7fa700fb79eb2",
           "corpus": "msfs",
           "object": "proofs/ss_formal_membership.json",
-          "revision": "a1187a67214b738f68654e823a399cc156aecb063509728b4bf64fa567bd5d0e"
+          "revision": "65b650e8bd5bcc0b998e20675596b6f41499211cfd092445f39124d977e847e9"
         }
       }
     ]
