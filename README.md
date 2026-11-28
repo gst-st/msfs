@@ -2,7 +2,7 @@
 
 *The Moduli Space of Formal Systems: Classification, Stabilization, and a No-Go Theorem for Absolute Foundations.*
 
-Max Sereda, 2026 · [Zenodo DOI 10.5281/zenodo.19755781](https://doi.org/10.5281/zenodo.19755781) · 41 pages as initially deposited (`paper-en/zenodo/`); current revision: **`paper-en/msfs-paper.pdf` (88 pages, 2,478 LaTeX lines)** and **`paper-ru/msfs-paper-ru.pdf` (98 pages, 2,399 LaTeX lines, 1-to-1 Russian edition)** · **104 formal environments** (25 definitions, 7 lemmas, 33 theorems, 8 corollaries, 15 propositions, 14 remarks, 2 conventions; 12 numbered sections, 3 appendices, 39 subsections, 56 proofs, 6 TikZ figures, 1 practical-domain table, 70 bibliography entries, 130 labels) · companion [Verum corpus](./verum-corpus/) (Wave 1–3: **15** standalone zero-axiom modules, **688/688** `verum verify` items comprising **67** `public theorem` multi-step declarations and **621** verified `public pure fn` helpers, Track B correspondence proofs `proofs/ss-membership/` + `proofs/afnt-alpha-id/`, and **43** quarantined legacy schematic axioms) and sibling constructive Lean 4 kernel `lean4-mf-kernel` (**107** modules including **32** in `Autogeny/`, **38,335** compiled `.olean` `env.constants` entries [**10,606** in `Autogeny.*`] / **8,562** top-level `.lean` source declarations [**2,213** in `Autogeny/`], **1,463** audited `#print axioms` [**650** in `Autogeny/`], **345** strictly zero-axiom theorems, **227** `NonVacuity` instances across **32/32** `Autogeny/` modules, `0 Classical.choice`).
+Max Sereda, 2026 · [Zenodo DOI 10.5281/zenodo.19755781](https://doi.org/10.5281/zenodo.19755781) · 41 pages as initially deposited (`paper-en/zenodo/`); current revision: **`paper-en/msfs-paper.pdf` (90 pages, 2,514 LaTeX lines)** and **`paper-ru/msfs-paper-ru.pdf` (100 pages, 2,435 LaTeX lines, 1-to-1 Russian edition)** · **105 formal environments** (25 definitions, 7 lemmas, 33 theorems, 8 corollaries, 16 propositions, 14 remarks, 2 conventions; 12 numbered sections, 3 appendices, 39 subsections, 57 proofs, 6 TikZ figures, 1 practical-domain table, 70 bibliography entries, 131 labels) · companion [Verum corpus](./verum-corpus/) (Wave 1–3: **15** standalone zero-axiom modules, **688/688** `verum verify` items comprising **67** `public theorem` multi-step declarations and **621** verified `public pure fn` helpers, Track B correspondence proofs `proofs/ss-membership/` + `proofs/afnt-alpha-id/`, and **43** quarantined legacy schematic axioms) and sibling constructive Lean 4 kernel `lean4-mf-kernel` (**107** modules including **32** in `Autogeny/`, **38,335** compiled `.olean` `env.constants` entries [**10,606** in `Autogeny.*`] / **8,562** top-level `.lean` source declarations [**2,213** in `Autogeny/`], **1,463** audited `#print axioms` [**650** in `Autogeny/`], **345** strictly zero-axiom theorems, **227** `NonVacuity` instances across **32/32** `Autogeny/` modules, `0 Classical.choice`).
 
 For an engineer, MSFS asks when one formal model can replace another while preserving the observations, decisions or proofs a task requires. In a cognitive system such as SYNARC, two learned observers can agree throughout training yet distinguish different future actions. MSFS helps specify the comparison to test and the information it must preserve. An implementation still has to establish that comparison for its actual programs.
 
@@ -55,6 +55,7 @@ flowchart LR
    - **`B2` (`def:meta-gauge-quotient`, `prop:meta-quotient-finite`, `thm:meta-nonidempotence-obstruction`, `thm:meta-conditional-idem`, `thm:b2-sigma2-bracket`–`thm:b2-finite-rank-nogo`)**: finite-stage quotient `[Т]`, class-separating `(M2)` & fibered `(M3)` obstructions `[Т]`, $\Sigma_2$-reflection consistency bracket strictly below Mahlo `[Т]`, common-signature decoupled `(Idem-1)–(Idem-4)` realizability (with $\mathbf{U}_1$-relative $\mathrm{Ind}_\lambda^{\mathbf{U}_1}$, object-equivalence-class injectivity $\mathrm{Ob}/\!\simeq_2$, and ambient site-level $L : \mathcal{C} \rightleftarrows \mathcal{C}^{(2)} : U$) & strict $2$-categorical mutual independence (`IdemNot1`–`IdemNot4`, with coordinate-support $\mathrm{Cl}$ on $\mathrm{IdemNot2}$ and $2^{\aleph_0}$ spine-plus-leaf $[P_S, \mathbf{Cat}(\mathbf{U}_1)]$ on $\mathrm{IdemNot3}$) `[Т]`, conditional idempotency `[С]`, sharp $n$-stage separation `[Т]`, and unconditional refutation of unstratified finite-rank closure in fixed $\mathbf{U}_n$ `[✗]`.
      For the two full accessible stages over the countable syntactic base, the minimal reachability classes grow from countably many to at least $\kappa_1$. Even two full subsites with two object-equivalence classes apiece can fail `Idem-4`. The positive comparison constructs an adjoint equivalence for matching full site presentations. [Reachability and powerset atoms](proofs/RestrictedMinima.lean) · [Ordinary sites and covering sieves](proofs/BoundedStageSites.lean) · [Native Verum verification](verum-corpus/scripts/verify_source_minimal_points.py).
      After descent, nonempty covers of the probes protect the reachability minima among represented objects. A finite pair of classifier sites with five and four objects nevertheless has equivalent represented stacks; on a shared two-chart observation base, one and two global point classifiers complete to the same eight compatible bit triples. Both the test site and the objects to be glued are part of the statement.
+     Proposition 9.24 tests equality of represented powerset labels using the original arrows and covering sieves. On the full ordinary stage, nonempty probe covers preserve at least the cardinalities of the powersets. These already yield $\kappa_1$ labels in the rebuilt stage. A retained category-valued point probe recovers each rank from the atoms of its inclusion order.
    - **`B3` (`thm:meta-cat-fib`, `rem:fib-independence`, `rem:grothendieck-intermediate-model`, `prob:131T`)**: `(Fib-1)–(Fib-3)` independence (`NoFib1..NoFib3_faith`), Dual Actica 13-axiom audit, subcanonical sheafification preservation `(B3-Obs2)` vs. non-subcanonical $J_{\mathrm{ne}}$/$J_{\mathrm{ch}}$ collapses, and full $(\infty,2)$-hyperstack problem `131.T` (`(B3-Obs1)–(B3-Obs4)` `[П]`).
    - **`B5` (`def:Sint`, `def:I-fragment`, `thm:I-fragment`, `rem:I4-isolation`, `rem:grading-open`, `prop:resource-grading-model`)**: `thm:I-fragment` closes `(I-1)–(I-2)` and the syntactic display separation `(W2)` of `(I-3)` constructively on $\mathcal{F}_{\mathsf{MLTT}}$ `[Т]` (with Morita-equality $[T_{\mathrm{int}}] = [T_{\mathrm{ext}}]$ conditional `[С]` on matching Hofmann / Kapulkin–Li across $\Sigma_{\mathsf{MLTT}}$), `ActCostGrade` (`R-12`) and `Poset2Cat_Z2` (`A4`, $\operatorname{gr}_G(p_{2^{2^n}})=n$) realize non-collapsing gradings `[Т]`, while `(I-4a)–(I-4c)` split into bivariant bridges vs.\ Diamond/strict-pb BC/Option A/`(BF3)–(BF4)` obstructions `[✗]` and global open barriers `[П]`.
    - **`B6` (`prop:q2-candidates`, `thm:q3-exhaustiveness-boundary`, §12 `Q2`–`Q3`)**: `cAsm`/`Eff` non-cocompleteness `[Т]` (`Q2-Cnd.5`), open-ended `Q2` diagonal no-gos `[Т]`/`[✗]` vs.\ bounded relative completeness `[С]`, raw `Q3` overlap `[✗]` + 11-gate precedence partition $\mathcal{T}_8$ `[Т]`, 9th boundary `(B-Q3.5)` `[✗]`/`[П]`, and witnesses ($S_{\Pi_1}$, $\mathcal{D}_3$, $S_\infty(B)$, $\mathbf{B}\mathbb{Z}_2$) `[Т]`.
@@ -70,28 +71,30 @@ flowchart LR
 
 ### Reproduce the descent checks
 
-From the repository root, run the following with Lean 4.35.0. The scratch directory holds the compiled import for the first proof.
+From the repository root, run the following with Lean 4.35.0. Use a fresh directory for compiled imports.
 
 ```sh
 (
   cd proofs
   build_dir=$(mktemp -d)
-  lean -o "$build_dir/RestrictedMinima.olean" RestrictedMinima.lean &&
-    LEAN_PATH="$build_dir" lean DescentReachability.lean &&
-    lean IntrinsicClassifierDescent.lean &&
-    lean EffectiveDescent.lean
+  export LEAN_PATH="$build_dir"
+  for module in RestrictedMinima BoundedStageSites RebuiltPowersetDescent RawDescentRelation; do
+    lean -o "$build_dir/$module.olean" "$module.lean" || exit 1
+  done
+  lean PointProbeValues.lean && lean DescentReachability.lean &&
+    lean IntrinsicClassifierDescent.lean && lean EffectiveDescent.lean
 )
 ```
 
-For the four dependent Verum lemmas, run `python3 -B verum-corpus/scripts/verify_source_descent.py --checker /path/to/verum-source-replay --kernel /path/to/verum-proof`. The [retained report](verum-corpus/proofs/restricted-idem-descent/replay-report.json) pins the source, proposition, worker and kernel. It records independent proof-term comparisons and rejections of both altered source proofs and corrupted kernel certificates.
+For the four dependent Verum lemmas, run `python3 -B verum-corpus/scripts/verify_source_descent.py --checker /path/to/verum-source-replay --kernel /path/to/verum-proof`. The [retained report](verum-corpus/proofs/restricted-idem-descent/replay-report.json) pins the source, proposition, worker and kernel. It records independent proof-term comparisons and rejections of both altered source proofs and corrupted kernel certificates. Add `--suite rebuild` to replay the four reconstruction lemmas against Proposition 9.24. The [rebuild report](verum-corpus/proofs/rebuilt-powerset-descent/replay-report.json) covers restriction, gluing and the injection into rebuilt minima.
 
 ## Build
 
 ```bash
-# English edition → paper-en/msfs-paper.pdf (88 pages)
+# English edition → paper-en/msfs-paper.pdf (90 pages)
 bun scripts/build-paper.ts
 
-# Russian 1-to-1 edition → paper-ru/msfs-paper-ru.pdf (98 pages)
+# Russian 1-to-1 edition → paper-ru/msfs-paper-ru.pdf (100 pages)
 bun scripts/build-paper.ts --paper msfs-ru
 
 # Pandoc Markdown export & EN/RU parity verification
@@ -112,7 +115,7 @@ env -u VERUM_STDLIB_PATH PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/verify_wav
 | Five-axis analysis | `thm:horizontal`, `thm:vertical`, `thm:meta-vertical`, `thm:lateral`, `thm:completeness` (§7) |
 | Display slice, grading & certificate 2-cats (`B5`, Axes 2 & 4) | `def:Sint`, `def:I-fragment`, `thm:I-existence`, `thm:I-fragment`, `rem:I4-isolation`, `thm:slice-locality`, `prop:grading`, `cor:grade-collapse`, `rem:grading-open`, `prop:resource-grading-model`, `sec:cert-2cat-adequacy`, `thm:cert-sys-2cat-and-sharing`, `thm:left-null-bareiss-ips` (§8) |
 | `Q2`/`Q3` completeness (`B6`) | `prop:q2-candidates` (§3), `thm:q3-exhaustiveness-boundary` (§8.3), §12 `(Q2)–(Q3)` |
-| Classifier comparison, `131.T` & stabilization (`B2`/`B3`) | `thm:meta-cat`, `prop:max-independence-noncat`, `thm:meta-cat-fib`, `rem:fib-independence`, `rem:grothendieck-intermediate-model`, `prob:131T`, `thm:meta-mult`, `def:meta-gauge-quotient`, `prop:meta-quotient-finite`, `thm:meta-nonidempotence-obstruction`, `thm:meta-conditional-idem`, `thm:b2-sigma2-bracket`–`thm:b2-finite-rank-nogo`, `thm:meta-stab`, `cor:meta-closure` (§9) |
+| Classifier comparison, `131.T` & stabilization (`B2`/`B3`) | `thm:meta-cat`, `prop:max-independence-noncat`, `thm:meta-cat-fib`, `rem:fib-independence`, `rem:grothendieck-intermediate-model`, `prob:131T`, `thm:meta-mult`, `def:meta-gauge-quotient`, `prop:meta-quotient-finite`, `thm:meta-nonidempotence-obstruction`, `thm:meta-conditional-idem`, `thm:b2-sigma2-bracket`–`thm:b2-finite-rank-nogo`, `thm:meta-stab`, `cor:meta-closure`, `prop:restricted-idem-sites`–`prop:rebuilt-powerset-descent` (§9) |
 | Two-stage `AC/OC`, conical `Adeq2Cat` & `Dual-AFN-T` (`B4`, `A2`) | `def:enactments`, `thm:ac-oc-duality`, `def:o-ac-conditions`, `prop:ac-oc-accessible-loc`, `thm:ac-oc-2cat-loc`, `prop:perf-noncyclic-bc`, `thm:perf-2cat-obstructions`, `thm:adeq2cat-and-cm-adeq`, `cor:ac-oc-conservativity`, `rem:oac5-godel-split`, `thm:dual-afnt` (§10) |
 | $(\infty,\omega)$-enrichment (`B1`) & ledger | `thm:enrichment-noncommutativity`, `thm:cond-infty-stab`, `thm:b1-stab-resolution`, `thm:bergner-lurie-stab` (App. A.8), `app:verification-ledger` (App. C) |
 

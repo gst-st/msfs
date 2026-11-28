@@ -2,7 +2,7 @@
   "profile": "msfs-source-correspondence/1",
   "source": {
     "path": "paper-en/paper.tex",
-    "sha256": "3a61d6d0a3541829cff29f2e43bdeec50121746a32f74cde48036c8bc4c5a5ea",
+    "sha256": "a7c41044fcf4a1153bb36277d705dd0501793829314799ca8dfa4c9637675287",
     "fragments": [
       {
         "anchor": "thm:afnt-alpha",
@@ -13,22 +13,22 @@
       },
       {
         "anchor": "lem:lawvere-2",
-        "start": 375239,
-        "end": 375582,
+        "start": 383198,
+        "end": 383541,
         "quote": "\\begin{lemma}[Lawvere fixed-point, $2$-categorical]\\label{lem:lawvere-2}\nLet $\\cC$ be a $2$-cartesian closed category. In its category of $1$-morphisms modulo invertible $2$-cells, suppose $e:A\\to Y^A$ is weakly point-surjective. For every $f:Y\\to Y$ there are a point $y:1\\to Y$ and an invertible $2$-cell $f\\circ y\\Rightarrow y$.\n\\end{lemma}",
         "sha256": "01d9c59f4cff52f3bc561023d92663df82a412235224ef5a3d4270718afbbe97"
       },
       {
         "anchor": "lem:lawvere-inf",
-        "start": 375813,
-        "end": 376626,
+        "start": 383772,
+        "end": 384585,
         "quote": "\\begin{lemma}[Conditional Lawvere result in a homotopy category]\\label{lem:lawvere-inf}\nLet a chosen higher-categorical model have a cartesian closed homotopy category $h\\cC$. Suppose $e:A\\to Y^A$ is weakly point-surjective in $h\\cC$. Then every endomorphism $f:Y\\to Y$ has a fixed global point in $h\\cC$.\n\\end{lemma}\n\\begin{proof}\nWrite $E:A\\times A\\to Y$ for the uncurried evaluation and $\\delta=\\langle\\id_A,\\id_A\\rangle$. Apply weak point-surjectivity to $g=f\\circ E\\circ\\delta$. It gives $a_0:1\\to A$ with $E\\langle a_0,x\\rangle=gx$ for every point $x$. Taking $x=a_0$ and using $\\delta a_0=\\langle a_0,a_0\\rangle$ gives $y_0=f y_0$ for $y_0=E\\langle a_0,a_0\\rangle$. The ordinary categorical implication, including this use of the existential witness, is checked in \\texttt{proofs/Lawvere.lean}.\n\\end{proof}",
         "sha256": "edd6829b3379d9b9938e06d2045b495b0c3b1e55a6f5fe4b067f332d28a5587b"
       },
       {
         "anchor": "thm:dual-afnt",
-        "start": 325383,
-        "end": 327268,
+        "start": 333342,
+        "end": 335227,
         "quote": "\\begin{theorem}[Dual Boundary Lemma; Dual-AFN-T $(\\alpha)$-part]\\label{thm:dual-afnt}\nLet $S \\in \\RS$ and $n \\in \\mathbb{N} \\cup \\{\\infty\\}$, and let $(F, \\cC, \\iota, r) \\in \\cE$ satisfy $(\\tilde{F}_S)$ via faithful relative interpretations $\\iota_F : F \\hookrightarrow F' \\hookrightarrow S$:\n\\begin{enumerate}[nosep,label=(\\roman*)]\n\\item \\emph{Direct / syntactically conservative retraction branch}: whenever the presentation satisfies hypotheses (i)--(iii) of Lemma~\\ref{lem:SS-membership-E} (requiring global syntactic conservativity $\\Syn(\\iota_F)$, the local target or the lifted construction of the given quadruple, and its $S$-definable retraction), already the sub-pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n})$ is inconsistent.\n\\item \\emph{General diagonal branch}: whenever $S$ satisfies the canonical $\\Sigma_1$-binumeration and classical relative (or negative-translation plus primitive-recursive proof-translation) hypotheses (a)--(b) of Theorem~\\ref{thm:afnt-alpha}~(ii), the receptive pair $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$ is inconsistent for \\emph{every} faithful relative interpretation $F \\hookrightarrow F' \\hookrightarrow S$ (without assuming syntactic conservativity, without invoking Lemma~\\ref{lem:SS-membership-E}, and independently of the localization hypotheses of Theorem~\\ref{thm:ac-oc-duality}).\n\\end{enumerate}\nIn particular, across all $(S, n)$ and pointed reflective enactments $(F, \\cC, \\iota, r)$ satisfying either branch~\\textup{(i)} (including the local-target or lifted-construction and $S$-definable retraction hypotheses \\textup{(i)--(iii)} of Lemma~\\ref{lem:SS-membership-E}) or branch~\\textup{(ii)} (hypotheses \\textup{(a)--(b)} of Theorem~\\ref{thm:afnt-alpha}~(ii)), no pointed reflective enactment satisfies $(\\tilde{F}_S) \\wedge (\\tilde{\\Pi}_{4, S, n}) \\wedge (\\tilde{\\Pi}_{3\\text{-max}, S, n})$.\n\\end{theorem}",
         "sha256": "fa5dbfa757f5d014d8982501a63f85e6afa5f400e1f1f0c32afa675af4afbb9a"
       }

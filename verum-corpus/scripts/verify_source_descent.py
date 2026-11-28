@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the four conditional descent lemmas for prop:restricted-idem-descent."""
+"""Replay the conditional Verum lemmas for restricted-stage descent and rebuilding."""
 import argparse
 import copy
 import json
@@ -18,6 +18,22 @@ MUTATIONS = {
     "comparison_transports_matching_pair": ("rewrite(agree);", ""),
     "matching_glue_round_trip": ("rewrite(b_restrict_glue);", ""),
     "equal_restrictions_erase_global_distinction": ("rewrite(same_family);", ""),
+}
+
+
+REBUILD_MUTATIONS = {
+    "restriction_preserves_inverse_equation": ("rewrite(global_inverse);", ""),
+    "gluing_reflects_inverse_equation": ("rewrite(local_inverse);", ""),
+    "compared_minima_reflect_completed_class": ("rewrite(first_collision);", ""),
+    "kernel_quotient_injects_through_minima": (
+        "reflected(representative(a), representative(b), same_first)", "same_first"),
+}
+
+SUITES = {
+    "descent": ("prop:restricted-idem-descent", "msfs-restricted-idem-descent-replay/1",
+                "restricted-idem-descent/descent.vr", MUTATIONS),
+    "rebuild": ("prop:rebuilt-powerset-descent", "msfs-rebuilt-powerset-descent-replay/1",
+                "rebuilt-powerset-descent/rebuild.vr", REBUILD_MUTATIONS),
 }
 
 
@@ -65,10 +81,11 @@ def verify_judgment(kernel, declaration, level, judgment):
                      "outcome": rejected["outcome"], "diagnostic": diagnostic}}}
 
 
-def run(checker, kernel, source, paper):
+def run(checker, kernel, source, paper, suite="descent"):
+    label, profile, _, mutations = SUITES[suite]
     kernel_digest = sha(kernel.read_bytes())
-    report = replay_lemmas(checker, source, paper, anchor=rb"\label{prop:restricted-idem-descent}",
-                           profile="msfs-restricted-idem-descent-replay/1", mutations=MUTATIONS,
+    report = replay_lemmas(checker, source, paper, anchor=rf"\label{{{label}}}".encode(),
+                           profile=profile, mutations=mutations,
                            check_judgment=lambda text, level, j: verify_judgment(kernel, text, level, j))
     require(sha(kernel.read_bytes()) == kernel_digest, "Standalone kernel changed during replay")
     report["standalone_kernel_binary_sha256"] = kernel_digest
@@ -79,12 +96,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checker", required=True, type=Path, help="verum-source-replay executable")
     parser.add_argument("--kernel", required=True, type=Path, help="verum-proof executable")
-    parser.add_argument("--source", type=Path, default=ROOT / "proofs/restricted-idem-descent/descent.vr")
+    parser.add_argument("--suite", choices=SUITES, default="descent")
+    parser.add_argument("--source", type=Path, help="Override the selected suite's Verum source")
     parser.add_argument("--paper", type=Path, default=ROOT.parent / "paper-en/paper.tex")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    source = args.source or ROOT / "proofs" / SUITES[args.suite][2]
     result = run(args.checker.resolve(strict=True), args.kernel.resolve(strict=True),
-                 args.source.read_bytes().decode("utf-8"), args.paper.read_bytes())
+                 source.read_bytes().decode("utf-8"), args.paper.read_bytes(), args.suite)
     if args.report:
         with TemporaryDirectory(dir=args.report.parent) as directory:
             temporary = Path(directory) / "report.json"

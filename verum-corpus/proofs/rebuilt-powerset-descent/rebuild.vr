@@ -1,0 +1,72 @@
+// MSFS prop:rebuilt-powerset-descent. Work in a hom-set on the base
+// object and in its set of compatible descent morphisms on a cover.
+// Instantiate each inverse law twice, exchanging the two endpoints.
+
+// Restriction takes the inverse equation for a global pair of morphisms
+// to the inverse equation for its matching data on the cover.
+public theorem restriction_preserves_inverse_equation(
+    fwd: Type, back: Type, ends: Type, efwd: Type, eback: Type, eends: Type,
+    compose: fn(back, fwd) -> ends, local_compose: fn(eback, efwd) -> eends,
+    rf: fn(fwd) -> efwd, rb: fn(back) -> eback, re: fn(ends) -> eends,
+    f: fwd, g: back, one: ends, local_one: eends,
+    composition_square: Path<eends>(local_compose(rb(g), rf(f)), re(compose(g, f))),
+    identity_square: Path<eends>(re(one), local_one),
+    global_inverse: Path<ends>(compose(g, f), one)
+): local_compose(rb(g), rf(f)) == local_one
+proof by rewrite(composition_square); rewrite(global_inverse); exact(identity_square);
+
+// Conversely glue a compatible pair. The restriction of the glued composite
+// is calculated using functoriality and both restriction-after-gluing laws.
+// Hom descent recovers the global identity from the local inverse equation.
+public theorem gluing_reflects_inverse_equation(
+    fwd: Type, back: Type, ends: Type, efwd: Type, eback: Type, eends: Type,
+    compose: fn(back, fwd) -> ends, local_compose: fn(eback, efwd) -> eends,
+    rf: fn(fwd) -> efwd, rb: fn(back) -> eback, re: fn(ends) -> eends,
+    gf: fn(efwd) -> fwd, gb: fn(eback) -> back, ge: fn(eends) -> ends,
+    u: efwd, v: eback, one: ends, local_one: eends,
+    recover_composite: Path<ends>(ge(re(compose(gb(v), gf(u)))), compose(gb(v), gf(u))),
+    restrict_composite: Path<eends>(re(compose(gb(v), gf(u))), local_compose(rb(gb(v)), rf(gf(u)))),
+    recover_f: Path<efwd>(rf(gf(u)), u), recover_g: Path<eback>(rb(gb(v)), v),
+    glue_identity: Path<ends>(ge(local_one), one),
+    local_inverse: Path<eends>(local_compose(v, u), local_one)
+): compose(gb(v), gf(u)) == one
+proof by rewrite < recover_composite; rewrite(restrict_composite); rewrite(recover_g);
+    rewrite(recover_f); rewrite(local_inverse); exact(glue_identity);
+
+// The image of the powerset labels consists of actual completed classes.
+// The point construction and a proposed equivalence of stage minima each
+// have a left inverse. Thus a collision in the first minima already identifies
+// the completed labels. This proof only requires their two round trips on the
+// selected representatives; it also works for a proper image of labels.
+public theorem compared_minima_reflect_completed_class(
+    index: Type, completed: Type, second: Type, first: Type,
+    label: fn(index) -> completed, point: fn(completed) -> second,
+    read_label: fn(second) -> completed, compare: fn(second) -> first,
+    back_min: fn(first) -> second, i: index, j: index,
+    label_i: Path<completed>(read_label(point(label(i))), label(i)),
+    label_j: Path<completed>(read_label(point(label(j))), label(j)),
+    second_i: Path<second>(back_min(compare(point(label(i)))), point(label(i))),
+    second_j: Path<second>(back_min(compare(point(label(j)))), point(label(j))),
+    first_collision: Path<first>(compare(point(label(i))), compare(point(label(j))))
+): label(i) == label(j)
+proof by rewrite < label_i; rewrite < label_j; rewrite < second_i; rewrite < second_j;
+    rewrite(first_collision); reflexivity;
+
+// The quotient by the kernel on the selected family embeds in the completed
+// classes. Pass from a collision in a proposed first-stage comparison to the
+// actual equality of quotient elements, using representatives and the rule
+// identifying raw indices whose completed labels coincide.
+public theorem kernel_quotient_injects_through_minima(
+    raw: Type, quotient: Type, first: Type, completed: Type,
+    q: fn(raw) -> quotient, representative: fn(quotient) -> raw,
+    label: fn(raw) -> completed, compare: fn(raw) -> first,
+    reflected: fn<x: meta raw, y: meta raw>(Path<first>(compare(x), compare(y))) -> Path<completed>(label(x), label(y)),
+    quotient_identifies: fn<x: meta raw, y: meta raw>(Path<completed>(label(x), label(y))) -> Path<quotient>(q(x), q(y)),
+    a: quotient, b: quotient,
+    select_a: Path<quotient>(q(representative(a)), a),
+    select_b: Path<quotient>(q(representative(b)), b),
+    same_first: Path<first>(compare(representative(a)), compare(representative(b)))
+): a == b
+proof by rewrite < select_a; rewrite < select_b;
+    exact(quotient_identifies(representative(a), representative(b),
+        reflected(representative(a), representative(b), same_first)));
