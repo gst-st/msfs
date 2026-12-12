@@ -1,13 +1,13 @@
 {
   "_quarantine_note": "CLI structural inventory only. All 43 schematic axioms and 20 axiom-only results of the MSFS lineage remain quarantined. The global count also includes eight short declarations in proofs/. Use the corresponding replay reports for actual proof evidence.",
   "schema_version": 1,
-  "scanned_files": 46,
+  "scanned_files": 47,
   "totals": {
     "axiom_placeholder": 43,
     "theorem_no_proof_body": 0,
     "theorem_trivial_true": 0,
     "theorem_axiom_only": 28,
-    "theorem_multi_step": 103
+    "theorem_multi_step": 110
   },
   "by_lineage": {
     "msfs": {
@@ -197,6 +197,62 @@
       "let_bindings": 0,
       "proof_body_steps": 2,
       "file": "proofs/common-factor-nerve/nerve.vr"
+    },
+    {
+      "name": "principal_restriction_lift",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_encode_natural",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_decode_encode",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_encode_decode_at",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_encode_id_at",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_encode_comp_at",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/principal-rebuild/principal.vr"
+    },
+    {
+      "name": "principal_test_pull_arrow",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/principal-rebuild/principal.vr"
     },
     {
       "name": "restriction_preserves_inverse_equation",

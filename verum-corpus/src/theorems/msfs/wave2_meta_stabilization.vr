@@ -9,8 +9,9 @@
 //   - B2-3: (M2) baseId collapse & non-invariance obstructions, plus (M3)
 //           closure reflector r_reflector over Int bitmasks (m = 1, 2, 3)
 //           proving monotonicity, inflation, idempotence, and join failure.
-//   - B2-4: FiniteSiteModel3 joint realizability (ToyIdemValid) and mutual
-//           non-redundancy (IdemNot1..IdemNot4) of (Idem-1)-(Idem-4).
+//   - B2-4: joint and separating tables for four finite predicates on marked
+//           posets. The contracts below check supplied tables. They do not
+//           formalize arbitrary sites, presentability or stackification.
 // Imports zero `core.math.*` axioms and zero quarantined stubs.
 // Strictly Int-valued struct fields, zero axioms, multi-step formal proofs.
 // =============================================================================
@@ -577,11 +578,14 @@ public theorem wave2_b2_m3_r_reflector_join_failure(
     };
 
 // =============================================================================
-// B2-4: (Idem-1)-(Idem-4) Joint Realizability & Mutual Independence
+// B2-4: Four bounded predicates on marked posets with trivial covers
 // =============================================================================
 
-/// Finite site model with num_cls1 <= 3, num_cls2 <= 4, base_size <= 4,
-/// strictly Int {0, 1} matrices for hom1 and wmg1 (strictly Int-valued struct fields).
+/// Each stage is a finite poset numbered in a linear extension. The first
+/// uses incidence and marking matrices. The second codes each strict pair
+/// independently as 0 (absent), 1 (arrow), 2 (marked arrow). All identities
+/// are marked. The label base is a finite chain, with allowed images down(cl_i).
+/// The rank numbers are input data, not a proof of local presentability.
 public type FiniteSiteModel3 is {
     num_cls1: Int,
     num_cls2: Int,
@@ -594,6 +598,8 @@ public type FiniteSiteModel3 is {
     wmg_00: Int, wmg_01: Int, wmg_02: Int,
     wmg_10: Int, wmg_11: Int, wmg_12: Int,
     wmg_20: Int, wmg_21: Int, wmg_22: Int,
+    second_01: Int, second_02: Int, second_03: Int,
+    second_12: Int, second_13: Int, second_23: Int,
     cl_0: Int, cl_1: Int, cl_2: Int,
     r_meta_0: Int, r_meta_1: Int, r_meta_2: Int,
     l_0: Int, l_1: Int, l_2: Int,
@@ -648,8 +654,38 @@ public pure fn is_01(v: Int) -> Bool {
     v == 0 || v == 1
 }
 
+public pure fn fsm_second(m: FiniteSiteModel3, x: Int, y: Int) -> Int {
+    if x == y { 2 } else if x > y { 0 }
+    else if x == 0 {
+        if y == 1 { m.second_01 } else if y == 2 { m.second_02 } else { m.second_03 }
+    } else if x == 1 {
+        if y == 2 { m.second_12 } else { m.second_13 }
+    } else { m.second_23 }
+}
+
+/// In a poset composition is forced. Check closure of arrows and markings.
+public pure fn fsm_triangle(ab: Int, bc: Int, ac: Int) -> Bool {
+    (ab == 0 || bc == 0 || ac > 0) && (ab != 2 || bc != 2 || ac == 2)
+}
+
+public pure fn fsm_thin_sites(m: FiniteSiteModel3) -> Bool {
+    m.hom_00 == 1 && m.hom_11 == 1 && m.hom_22 == 1
+        && m.wmg_00 == 1 && m.wmg_11 == 1 && m.wmg_22 == 1
+        && m.hom_10 == 0 && m.hom_20 == 0 && m.hom_21 == 0
+        && m.wmg_10 == 0 && m.wmg_20 == 0 && m.wmg_21 == 0
+        && m.wmg_01 <= m.hom_01 && m.wmg_02 <= m.hom_02 && m.wmg_12 <= m.hom_12
+        && fsm_triangle(m.hom_01 + m.wmg_01, m.hom_12 + m.wmg_12, m.hom_02 + m.wmg_02)
+        && m.second_01 >= 0 && m.second_01 <= 2 && m.second_02 >= 0 && m.second_02 <= 2
+        && m.second_03 >= 0 && m.second_03 <= 2 && m.second_12 >= 0 && m.second_12 <= 2
+        && m.second_13 >= 0 && m.second_13 <= 2 && m.second_23 >= 0 && m.second_23 <= 2
+        && fsm_triangle(m.second_01, m.second_12, m.second_02)
+        && fsm_triangle(m.second_01, m.second_13, m.second_03)
+        && fsm_triangle(m.second_02, m.second_23, m.second_03)
+        && fsm_triangle(m.second_12, m.second_23, m.second_13)
+}
+
 public pure fn valid_finite_site_model3(m: FiniteSiteModel3) -> Bool {
-    m.num_cls1 >= 1 && m.num_cls1 <= 3
+    fsm_thin_sites(m) && m.num_cls1 >= 1 && m.num_cls1 <= 3
         && m.num_cls2 >= 1 && m.num_cls2 <= 4
         && m.base_size >= 1 && m.base_size <= 4
         && m.rank_bound >= 0 && m.actual_rank >= 0
@@ -679,11 +715,11 @@ public pure fn sat_idem1(m: FiniteSiteModel3) -> Bool {
     m.actual_rank <= m.rank_bound
 }
 
-/// `(Idem-2)`: Ore cospan pull-back square for wmg1 along hom1.
+/// First-stage right Ore square. The leg to a must be marked.
 public pure fn has_ore_apex(m: FiniteSiteModel3, a: Int, b: Int) -> Bool {
-    (0 < m.num_cls1 && fsm_hom(m, 0, a) && fsm_hom(m, 0, b))
-        || (1 < m.num_cls1 && fsm_hom(m, 1, a) && fsm_hom(m, 1, b))
-        || (2 < m.num_cls1 && fsm_hom(m, 2, a) && fsm_hom(m, 2, b))
+    (0 < m.num_cls1 && fsm_wmg(m, 0, a) && fsm_hom(m, 0, b))
+        || (1 < m.num_cls1 && fsm_wmg(m, 1, a) && fsm_hom(m, 1, b))
+        || (2 < m.num_cls1 && fsm_wmg(m, 2, a) && fsm_hom(m, 2, b))
 }
 
 public pure fn idem2_triple(m: FiniteSiteModel3, a: Int, b: Int, c: Int) -> Bool {
@@ -703,10 +739,15 @@ public pure fn sat_idem2(m: FiniteSiteModel3) -> Bool {
     idem2_row_a(m, 0) && idem2_row_a(m, 1) && idem2_row_a(m, 2)
 }
 
-/// `(Idem-3)`: Descent invariance of cl1 + pi0-injectivity of r_meta.
+/// Both labels are monotone and invariant on marked arrows. On the diagonal
+/// also check that the chosen label belongs to its allowed classification image.
 public pure fn idem3a_pair(m: FiniteSiteModel3, a: Int, b: Int) -> Bool {
     !(a < m.num_cls1 && b < m.num_cls1 && fsm_hom(m, a, b))
-        || fsm_cl(m, a) == fsm_cl(m, b)
+        || (fsm_r_meta(m, a) <= fsm_cl(m, a)
+            && fsm_cl(m, a) <= fsm_cl(m, b)
+            && fsm_r_meta(m, a) <= fsm_r_meta(m, b)
+            && (!fsm_wmg(m, a, b) || (fsm_cl(m, a) == fsm_cl(m, b)
+                && fsm_r_meta(m, a) == fsm_r_meta(m, b))))
 }
 
 public pure fn sat_idem3a(m: FiniteSiteModel3) -> Bool {
@@ -715,10 +756,16 @@ public pure fn sat_idem3a(m: FiniteSiteModel3) -> Bool {
         && idem3a_pair(m, 2, 0) && idem3a_pair(m, 2, 1) && idem3a_pair(m, 2, 2)
 }
 
+public pure fn fsm_link(m: FiniteSiteModel3, x: Int, y: Int) -> Bool {
+    fsm_wmg(m, x, y) || fsm_wmg(m, y, x)
+}
+
+/// A shortest undirected marked path has at most two edges here. This is
+/// sufficient for isomorphism after localization. A common target is not.
 public pure fn zigzag_conn(m: FiniteSiteModel3, x: Int, y: Int) -> Bool {
-    (0 < m.num_cls1 && ((fsm_hom(m, x, 0) && fsm_hom(m, y, 0)) || (fsm_hom(m, 0, x) && fsm_hom(m, 0, y))))
-        || (1 < m.num_cls1 && ((fsm_hom(m, x, 1) && fsm_hom(m, y, 1)) || (fsm_hom(m, 1, x) && fsm_hom(m, 1, y))))
-        || (2 < m.num_cls1 && ((fsm_hom(m, x, 2) && fsm_hom(m, y, 2)) || (fsm_hom(m, 2, x) && fsm_hom(m, 2, y))))
+    (0 < m.num_cls1 && fsm_link(m, x, 0) && fsm_link(m, 0, y))
+        || (1 < m.num_cls1 && fsm_link(m, x, 1) && fsm_link(m, 1, y))
+        || (2 < m.num_cls1 && fsm_link(m, x, 2) && fsm_link(m, 2, y))
 }
 
 public pure fn idem3b_pair(m: FiniteSiteModel3, x: Int, y: Int) -> Bool {
@@ -734,7 +781,15 @@ public pure fn sat_idem3(m: FiniteSiteModel3) -> Bool {
     sat_idem3a(m) && sat_idem3b(m)
 }
 
-/// `(Idem-4)`: Idempotent adjunction/equivalence (L, U) between cls1 and cls2.
+/// Compare both arrow and marking tables through the supplied object map.
+public pure fn idem4_pair(m: FiniteSiteModel3, x: Int, y: Int) -> Bool {
+    x >= m.num_cls1 || y >= m.num_cls1
+        || fsm_hom_val(m, x, y) + fsm_wmg_val(m, x, y)
+            == fsm_second(m, fsm_l(m, x), fsm_l(m, y))
+}
+
+/// Marked poset isomorphism. Composition, identities and trivial covers follow
+/// in this fragment. This is a sufficient site comparison, not every adjunction.
 public pure fn sat_idem4(m: FiniteSiteModel3) -> Bool {
     fsm_u(m, m.l_0) == 0
         && (m.num_cls1 < 2 || fsm_u(m, m.l_1) == 1)
@@ -743,6 +798,9 @@ public pure fn sat_idem4(m: FiniteSiteModel3) -> Bool {
         && (m.num_cls2 < 2 || fsm_l(m, m.u_1) == 1)
         && (m.num_cls2 < 3 || fsm_l(m, m.u_2) == 2)
         && (m.num_cls2 < 4 || fsm_l(m, m.u_3) == 3)
+        && idem4_pair(m, 0, 1) && idem4_pair(m, 1, 0)
+        && idem4_pair(m, 0, 2) && idem4_pair(m, 2, 0)
+        && idem4_pair(m, 1, 2) && idem4_pair(m, 2, 1)
 }
 
 /// Exact structural predicates for ToyIdemValid and IdemNot1..IdemNot4.
@@ -759,6 +817,8 @@ public pure fn is_toy_idem_valid(m: FiniteSiteModel3) -> Bool {
     m.num_cls1 == 2 && m.num_cls2 == 2 && m.base_size == 2
         && m.rank_bound == 2 && m.actual_rank == 1
         && is_diag_3x3(m)
+        && m.second_01 == 0 && m.second_02 == 0 && m.second_03 == 0
+        && m.second_12 == 0 && m.second_13 == 0 && m.second_23 == 0
         && m.cl_0 == 0 && m.cl_1 == 1 && m.cl_2 == 0
         && m.r_meta_0 == 0 && m.r_meta_1 == 1 && m.r_meta_2 == 0
         && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 0
@@ -769,14 +829,18 @@ public pure fn is_idem_not1(m: FiniteSiteModel3) -> Bool {
     m.num_cls1 == 2 && m.num_cls2 == 2 && m.base_size == 2
         && m.rank_bound == 2 && m.actual_rank == 3
         && is_diag_3x3(m)
+        && m.second_01 == 0 && m.second_02 == 0 && m.second_03 == 0
+        && m.second_12 == 0 && m.second_13 == 0 && m.second_23 == 0
         && m.cl_0 == 0 && m.cl_1 == 1 && m.cl_2 == 0
         && m.r_meta_0 == 0 && m.r_meta_1 == 1 && m.r_meta_2 == 0
         && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 0
         && m.u_0 == 0 && m.u_1 == 1 && m.u_2 == 0 && m.u_3 == 0
 }
 
+/// The marked arrow 1 -> 2 lacks a right Ore square against 0 -> 2.
+/// The two marked components have distinct labels 0 and 1.
 public pure fn is_idem_not2(m: FiniteSiteModel3) -> Bool {
-    m.num_cls1 == 3 && m.num_cls2 == 3 && m.base_size == 1
+    m.num_cls1 == 3 && m.num_cls2 == 3 && m.base_size == 2
         && m.rank_bound == 2 && m.actual_rank == 1
         && m.hom_00 == 1 && m.hom_01 == 0 && m.hom_02 == 1
         && m.hom_10 == 0 && m.hom_11 == 1 && m.hom_12 == 1
@@ -784,35 +848,50 @@ public pure fn is_idem_not2(m: FiniteSiteModel3) -> Bool {
         && m.wmg_00 == 1 && m.wmg_01 == 0 && m.wmg_02 == 0
         && m.wmg_10 == 0 && m.wmg_11 == 1 && m.wmg_12 == 1
         && m.wmg_20 == 0 && m.wmg_21 == 0 && m.wmg_22 == 1
-        && m.cl_0 == 0 && m.cl_1 == 0 && m.cl_2 == 0
-        && m.r_meta_0 == 0 && m.r_meta_1 == 0 && m.r_meta_2 == 0
-        && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 2
-        && m.u_0 == 0 && m.u_1 == 1 && m.u_2 == 2 && m.u_3 == 0
-}
-
-public pure fn is_idem_not3(m: FiniteSiteModel3) -> Bool {
-    m.num_cls1 == 3 && m.num_cls2 == 3 && m.base_size == 2
-        && m.rank_bound == 2 && m.actual_rank == 1
-        && is_diag_3x3(m)
+        && m.second_01 == 0 && m.second_02 == 1 && m.second_03 == 0
+        && m.second_12 == 2 && m.second_13 == 0 && m.second_23 == 0
         && m.cl_0 == 0 && m.cl_1 == 1 && m.cl_2 == 1
         && m.r_meta_0 == 0 && m.r_meta_1 == 1 && m.r_meta_2 == 1
         && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 2
         && m.u_0 == 0 && m.u_1 == 1 && m.u_2 == 2 && m.u_3 == 0
 }
 
+/// The same cospan without a marked leg. All objects share a target
+/// but none are identified. The one available label cannot separate them.
+public pure fn is_idem_not3(m: FiniteSiteModel3) -> Bool {
+    m.num_cls1 == 3 && m.num_cls2 == 3 && m.base_size == 1
+        && m.rank_bound == 2 && m.actual_rank == 1
+        && m.hom_00 == 1 && m.hom_01 == 0 && m.hom_02 == 1
+        && m.hom_10 == 0 && m.hom_11 == 1 && m.hom_12 == 1
+        && m.hom_20 == 0 && m.hom_21 == 0 && m.hom_22 == 1
+        && m.wmg_00 == 1 && m.wmg_01 == 0 && m.wmg_02 == 0
+        && m.wmg_10 == 0 && m.wmg_11 == 1 && m.wmg_12 == 0
+        && m.wmg_20 == 0 && m.wmg_21 == 0 && m.wmg_22 == 1
+        && m.second_01 == 0 && m.second_02 == 1 && m.second_03 == 0
+        && m.second_12 == 1 && m.second_13 == 0 && m.second_23 == 0
+        && m.cl_0 == 0 && m.cl_1 == 0 && m.cl_2 == 0
+        && m.r_meta_0 == 0 && m.r_meta_1 == 0 && m.r_meta_2 == 0
+        && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 2
+        && m.u_0 == 0 && m.u_1 == 1 && m.u_2 == 2 && m.u_3 == 0
+}
+
+/// An object bijection between a two-point antichain and a two-point chain
+/// misses the arrow 0 -> 1. Both markings consist of identities.
 public pure fn is_idem_not4(m: FiniteSiteModel3) -> Bool {
-    m.num_cls1 == 2 && m.num_cls2 == 4 && m.base_size == 4
+    m.num_cls1 == 2 && m.num_cls2 == 2 && m.base_size == 2
         && m.rank_bound == 2 && m.actual_rank == 1
         && is_diag_3x3(m)
+        && m.second_01 == 1 && m.second_02 == 0 && m.second_03 == 0
+        && m.second_12 == 0 && m.second_13 == 0 && m.second_23 == 0
         && m.cl_0 == 0 && m.cl_1 == 1 && m.cl_2 == 0
         && m.r_meta_0 == 0 && m.r_meta_1 == 1 && m.r_meta_2 == 0
         && m.l_0 == 0 && m.l_1 == 1 && m.l_2 == 0
         && m.u_0 == 0 && m.u_1 == 1 && m.u_2 == 1 && m.u_3 == 1
 }
 
-/// **MSFS Wave 2 (B2-4a):** Joint realizability of (Idem-1)-(Idem-4) via ToyIdemValid.
+/// **MSFS Wave 2 (B2-4a):** The given discrete tables pass all four finite tests.
 @verify(formal)
-@framework(msfs, "MSFS Wave 2 B2-4a — joint realizability of (Idem-1)-(Idem-4) via ToyIdemValid")
+@framework(msfs, "MSFS Wave 2 B2-4a — four checks on the supplied discrete tables")
 public theorem wave2_b2_idem_joint_realizable(mv: FiniteSiteModel3)
     requires is_toy_idem_valid(mv)
     ensures valid_finite_site_model3(mv)
@@ -827,10 +906,9 @@ public theorem wave2_b2_idem_joint_realizable(mv: FiniteSiteModel3)
         conclude by auto;
     };
 
-/// **MSFS Wave 2 (B2-4b):** Mutual logical independence of (Idem-1)-(Idem-4)
-/// via IdemNot1..IdemNot4 countermodels (each failing exactly one clause).
+/// **MSFS Wave 2 (B2-4b):** Each supplied table fails exactly one bounded test.
 @verify(formal)
-@framework(msfs, "MSFS Wave 2 B2-4b — mutual non-redundancy of (Idem-1)-(Idem-4) via IdemNot1..IdemNot4")
+@framework(msfs, "MSFS Wave 2 B2-4b — separating tables for four finite predicates")
 public theorem wave2_b2_idem_clauses_independent(
     m1: FiniteSiteModel3,
     m2: FiniteSiteModel3,

@@ -13,31 +13,31 @@
     },
     {
       "path": "src/theorems/msfs/ac_oc_duality.vr",
-      "sha256": "ff77b1ae47671c5aa14ddf8550553118e677a9e9baf21ff93c3d3f8750d98afe"
+      "sha256": "1b838977b5de3776bff13b5dbbb838e3e088d06e71db781d989604781b2d5773"
     },
     {
       "path": "src/theorems/msfs/afnt_alpha.vr",
-      "sha256": "40f17333b95498a0f844d66b05c6d402511572e59cecb2c5c01ff8c6e4ef6a6d"
+      "sha256": "315e88c7c45e07785bdf2527dc78e325000d1f615dea6d5520df5492d5c53679"
     },
     {
       "path": "src/theorems/msfs/afnt_beta.vr",
-      "sha256": "0cade51caabc8e188bf69a46eb73b269b43864d3ac0820e3a06c12697046705e"
+      "sha256": "e62972453f9bfb67650a7c82e04309e8519ef2034ea0acbdece789fd8c1de1da"
     },
     {
       "path": "src/theorems/msfs/bypass_paths.vr",
-      "sha256": "fab8f5c52a34384fdfe76197eadd29eecaf2b18333eb51f9c9cc1b5e53c19062"
+      "sha256": "2dc31cde3cac64e825bb3f0cb7ddc7d6b465b1d4ee5ba9b1c8bcbdbb55bccbaf"
     },
     {
       "path": "src/theorems/msfs/categorical_preliminaries.vr",
-      "sha256": "df99d3ab8235e83b14b242f6156baaf282afa642a6a4f4ff035fc82a64371ab0"
+      "sha256": "1079fdd0fe9020a2c1044b35818189eebd34190021b964e6e6321865764d2e69"
     },
     {
       "path": "src/theorems/msfs/consequences.vr",
-      "sha256": "9ae39329432bb4ad7f77d023c943b348123cf9957074f01814149389edc5849b"
+      "sha256": "50aa6384d6c801ebb06e177c8184b867fc2734dc804d99ffc11b0b5b3a24a109"
     },
     {
       "path": "src/theorems/msfs/five_axis.vr",
-      "sha256": "4245aeadb60cb8bbae1bb44ab9b7c37233bf3950a2b8ae8e05844af971e1ba86"
+      "sha256": "eef9b489c66b10317095ff6c0dd67a803e3b842cfcb61f31f19dbcd38af69a8d"
     },
     {
       "path": "src/theorems/msfs/introduction.vr",
@@ -49,19 +49,19 @@
     },
     {
       "path": "src/theorems/msfs/meta_classification.vr",
-      "sha256": "da12162dde50fc1faa3598e8cde32e9d738e2b845cf18103ad2a1563ba1036a1"
+      "sha256": "c739c7a4569fd24e66795b5bad48784fbbae5ab684f89850a84d6ea6615ce467"
     },
     {
       "path": "src/theorems/msfs/mod.vr",
-      "sha256": "166d30503677e8d5f7fc0fe74064c614053f9f1f7672a6c3502cf44ae9783697"
+      "sha256": "f6701e4de0ff680b1d241f83a889ab6275c943db5ccb34927de2f9d3b7041cca"
     },
     {
       "path": "src/theorems/msfs/no_go_subsumption.vr",
-      "sha256": "0ff70aedcd8b5ca362944f078d1427d97b21e072560053104b54c8b0e9b18300"
+      "sha256": "eb7378c83ff95ac68977c3b758400d21c1e4831eac13c7db6dfc01c26df55d8d"
     },
     {
       "path": "src/theorems/msfs/paraconsistent.vr",
-      "sha256": "2ab4f6c8ffa218fe25207e0ba59c3c11f4749c363c8f9b59d04f237b7b828780"
+      "sha256": "a114ec9e3e869f356554a5fb536dde4c95dfc7053732f2ae92dfc9e890767692"
     },
     {
       "path": "src/theorems/msfs/rich_s_anchor.vr",
@@ -69,7 +69,67 @@
     },
     {
       "path": "src/theorems/msfs/strata.vr",
-      "sha256": "4a61bcaf1ef5373cd2b83c3dea698c50c411a59584ea0cfb952cd06a38ab16b4"
+      "sha256": "cde97bb75de2ecd579ccb9f9b627c12e14548d0c29e3eca790d8a825d92e1a3d"
+    },
+    {
+      "path": "src/theorems/msfs/wave1_diakrisis_2cat_core.vr",
+      "sha256": "e7c7f02334f68ed02e1587cf8e2f74483f98d96a44f24f6b2c25da3e5359eb50"
+    },
+    {
+      "path": "src/theorems/msfs/wave1_dual_enactment_core.vr",
+      "sha256": "29071d1df2bbe10b1630899b9d80ef32710da1fba410b7d05181cba4464f3237"
+    },
+    {
+      "path": "src/theorems/msfs/wave1_grading_separation.vr",
+      "sha256": "7dd7d91acd2e194152d94e86c422c2d29819f98e444a1953289ae57ba9f63338"
+    },
+    {
+      "path": "src/theorems/msfs/wave1_meta_independence.vr",
+      "sha256": "4bb6d4f2d405dcef22274a14d4392926f9ca2ba9d3b1acde99d69e3b8f2aefc7"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr",
+      "sha256": "878f18f14950448130f41746fd30327d42e559964609b2ee75de76e6c8da9d90"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_b1_stabilization.vr",
+      "sha256": "c0a9d733924e0e1e80d34ed50a0a130e6db68ab526e0714f3cae1db2ce2e35ac"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_dual_actica_2cat_core.vr",
+      "sha256": "7d02061c1d873699895163cb8ae9af8b4bf20eca1bb755833ea6cdf29fe71dfd"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_intensional_i_fragment.vr",
+      "sha256": "241bbc18be0fc52439029d2e204fa6539524de442f13bc4c0efb874110d3661f"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_meta_fib_categoricity.vr",
+      "sha256": "d0ca118c25e46d8d60b4edac3f49ffbd01203c0d7d3ad77364f447442a140ffa"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_meta_stabilization.vr",
+      "sha256": "bbd4c6c19f85b476d811fb9787f48adfe21b4256b867e0fddc7913c8e51a8e57"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_q2_completeness.vr",
+      "sha256": "6b8997223f462d69a649e70316766260b4f35e9ddd4adea47783a674020ce1d8"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_q3_witnesses.vr",
+      "sha256": "d38c3331ee2d8a899b94927fcc0dac4be127f8d4f58efacccf2cccb0057b5ca4"
+    },
+    {
+      "path": "src/theorems/msfs/wave2_subcanonical_sheaf_barrier.vr",
+      "sha256": "1d8f8e04593c8d70a1e317df5fbfb4c7ad217f6e0708cf6218293a7c276326cc"
+    },
+    {
+      "path": "src/theorems/msfs/wave3_certificate_adequacy.vr",
+      "sha256": "c0d167a2c6f7d5bdc4f22f0b926ed4811f0d11cd5bfe59b34aea354e2bbcdbcf"
+    },
+    {
+      "path": "src/theorems/msfs/wave3_left_null_ips.vr",
+      "sha256": "67bcee740ca4318cd7447c2068aa31fbcddf354795abce056e93d86b0edeae9f"
     }
   ],
   "exports": [

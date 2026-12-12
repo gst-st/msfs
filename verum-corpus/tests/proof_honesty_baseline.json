@@ -2,10 +2,10 @@
   "_comment": "The CLI classifies some one-step checked proofs as theorem_axiom_only. Treat this as a ceiling, never a proof count. Keep the quarantined lineage separate. Native proof replay is required.",
   "_audit_command": "verum audit --proof-honesty",
   "_baseline_date": "2026-12-12",
-  "_baseline_iteration": "MSFS restricted sites, comparison and common factors",
+  "_baseline_iteration": "MSFS terminal elements and split-chain obstruction",
   "schema_version": 3,
   "totals_min": {
-    "theorem_multi_step": 103
+    "theorem_multi_step": 110
   },
   "totals_max": {
     "axiom_placeholder": 43,

@@ -12,6 +12,7 @@ modules=(
   StrCatActions Lawvere MarkedSiteLifting SiteColimits SiteCoverage
   MinimalFibreObstruction FiniteSupportObstruction CommonFactorNerve
   LiftObstructions ProbeCoverage UniversalCounit ExternalGauges InternalGauges
+  PrincipalRebuild GeneratorLift ChainObstruction SplitTest
 )
 for mod in "${modules[@]}"; do
   lean -DwarningAsError=true -o "$work/$mod.olean" "$mod.lean"
@@ -58,7 +59,10 @@ cat >> "$work/Audit.lean" <<'LEAN'
           throwError "Unexpected axiom {ax} in {owner}.{n}"
   for m in localModules do
     unless seen.contains m do throwError "No declarations audited for {m}"
-  for key in [``MSFS.InternalGauges.idem4_iff_lift, ``MSFS.ProbeCoverage.exact_iff,
+  for key in [``MSFS.SplitTest.iff_splits, ``MSFS.SplitTest.missing,
+              ``MSFS.GeneratorLift.idem4_iff_certificate,
+              ``MSFS.ChainObstruction.no_equivalence,
+              ``MSFS.InternalGauges.idem4_iff_lift, ``MSFS.ProbeCoverage.exact_iff,
               ``MSFS.RestrictedMinima.ClassComparison.small_minimum_obstruction,
               ``MSFS.CommonFactorNerve.factor_iff_diamond,
               ``MSFS.RestrictedMinima.finite_subsets_forced] do

@@ -2,7 +2,7 @@
   "profile": "msfs-restricted-idem-source-replay/1",
   "checker_binary_sha256": "eab11c03a975a6e44850ffb3a3320eb700f13a40c29dd9dbc3f67c42d9755f94",
   "source_sha256": "cf23c773abefb899aae9c243d0f5d2f6e321c3309e75eae64c127a781aa11272",
-  "paper_sha256": "9617e9aa413365379717e3dffdafb38cb7564876622a2e1e64152ae7433beb3d",
+  "paper_sha256": "26cbebd9ece616f83f9356299d014fa9e7c2aca727218e2fff164af5a50faf11",
   "proposition_and_proof_sha256": "ce83b3ccc84c8a17dded192b9707979fd6963c95bea44c640a4e34026b7dc2f3",
   "cases": [
     {

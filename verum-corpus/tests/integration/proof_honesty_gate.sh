@@ -37,6 +37,8 @@ if [[ ! -f "$BASELINE" ]]; then
     exit 1
 fi
 
+python3 -B scripts/check_proof_boundary.py "$LIVE_REPORT"
+
 python3 - "$BASELINE" "$LIVE_REPORT" <<'PYEOF'
 import json
 import sys
@@ -110,14 +112,15 @@ decl_re = re.compile(
 
 taut_axioms, taut_theorems, decls = set(), [], {}
 for vr in sorted(corpus.glob("src/**/*.vr")):
-    text = vr.read_text()
-    for m in decl_re.finditer(text):
+    text = re.sub(r"//[^\n]*", "", vr.read_text())
+    matches = list(decl_re.finditer(text))
+    for idx, m in enumerate(matches):
         kind, name = m.group(1), m.group(2)
-        # Slice from the declaration to its terminator: axioms end at the
-        # first `;` after the ensures clause; theorems at the end of the
-        # proof block. A generous window is fine — we only inspect the
-        # ensures expression and the apply targets inside it.
-        window = text[m.start(): m.start() + 4000]
+        if name in decls:
+            sys.exit(f"Ambiguous proof declaration {name} in {vr}")
+        # Do not count an adjacent theorem's proof as evidence for this one.
+        end = matches[idx+1].start() if idx+1 < len(matches) else len(text)
+        window = text[m.start():end]
         em = re.search(r"\bensures\b(.*?)(?:\bproof\b|;)", window, re.S)
         ensures_expr = re.sub(r"\s+", " ", em.group(1)).strip() if em else ""
         applies = re.findall(r"\bapply\s+([A-Za-z0-9_]+)\s*\(", window)

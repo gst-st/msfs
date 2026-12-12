@@ -1,10 +1,17 @@
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
 spec=importlib.util.spec_from_file_location("inventory",Path(__file__).resolve().parents[1]/"scripts/certification_inventory.py")
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class InventoryTests(unittest.TestCase):
+    def test_tracked_inventory_matches_sources(self):
+        root = Path(__file__).resolve().parents[1]
+        stored = json.loads((root / "certification-inventory.json").read_text())
+        self.assertEqual(stored, module.inventory(root))
+        self.assertEqual(stored["authority"], "inventory_only")
+
     def test_export_markers_are_evidence_not_proofs(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);(root/"certificates").mkdir()

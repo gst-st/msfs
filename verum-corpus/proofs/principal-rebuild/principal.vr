@@ -1,0 +1,102 @@
+// MSFS §9, prop:principal-rebuild. Pointwise equations for presheaves
+// X, Y, Z with terminal elements over objects x, y, z. The type ax is
+// Hom(a,x), xa is X(a), tx is the chosen element of X(x). Composition
+// is written outer arrow first. Uniqueness at a restriction says that
+// the selected arrow back to the apex is the original restricting arrow.
+// Local laws are supplied at the indicated arguments. Proofs use Pi and
+// identity elimination. Only the last lemma uses whole-arrow equalities,
+// assuming them explicitly. No function extensionality is derived.
+
+// For u : a -> b, p : b -> x and s = X(p) tx, restricting s
+// along u selects precisely the composite p u.
+public theorem principal_restriction_lift(
+    ab: Type, bx: Type, ax: Type, xa: Type, xb: Type, xx: Type,
+    u: ab, p: bx, tx: xx, s: xb,
+    pu: fn(bx, ab) -> ax, lift_a: fn(xa) -> ax,
+    res_u: fn(ab, xb) -> xa, res_p: fn(bx, xx) -> xb, res_pu: fn(ax, xx) -> xa,
+    lies_over: Path<xb>(res_p(p, tx), s),
+    restriction_law: Path<xa>(res_pu(pu(p, u), tx), res_u(u, res_p(p, tx))),
+    unique_lift: Path<ax>(lift_a(res_pu(pu(p, u), tx)), pu(p, u))
+): lift_a(res_u(u, s)) == pu(p, u)
+proof by rewrite < lies_over; rewrite < restriction_law; exact(unique_lift);
+
+// Encoding f : x -> y sends s to Y(f p) ty. The lift calculation,
+// associativity and the contravariant composition law give naturality.
+public theorem principal_encode_natural(
+    ab: Type, bx: Type, ax: Type, xy: Type, byy: Type, ay: Type,
+    xa: Type, xb: Type, ya: Type, yb: Type, yy: Type,
+    u: ab, f: xy, s: xb, ty: yy,
+    lift_a: fn(xa) -> ax, lift_b: fn(xb) -> bx, restrict_x: fn(ab, xb) -> xa,
+    pu: fn(bx, ab) -> ax, fp: fn(xy, bx) -> byy, via_x: fn(xy, ax) -> ay, via_b: fn(byy, ab) -> ay,
+    direct_y: fn(ay, yy) -> ya, at_b: fn(byy, yy) -> yb, restrict_y: fn(ab, yb) -> ya,
+    lifted: Path<ax>(lift_a(restrict_x(u, s)), pu(lift_b(s), u)),
+    assoc_natural: Path<ay>(via_x(f, pu(lift_b(s), u)), via_b(fp(f, lift_b(s)), u)),
+    contravariant: Path<ya>(direct_y(via_b(fp(f, lift_b(s)), u), ty), restrict_y(u, at_b(fp(f, lift_b(s)), ty)))
+): direct_y(via_x(f, lift_a(restrict_x(u, s))), ty) == restrict_y(u, at_b(fp(f, lift_b(s)), ty))
+proof by rewrite(lifted); rewrite(assoc_natural); exact(contravariant);
+
+// Decoding evaluates at tx and selects the arrow to y. Applying it
+// after encoding f recovers f, including the identity calculation at x.
+public theorem principal_decode_encode(
+    end_x: Type, xy: Type, xx: Type, yx: Type, yy: Type,
+    one: end_x, f: xy, tx: xx, ty: yy,
+    lift_x: fn(xx) -> end_x, lift_y: fn(yx) -> xy, compose: fn(xy, end_x) -> xy,
+    at_x: fn(end_x, xx) -> xx, pull_y: fn(xy, yy) -> yx,
+    id_x: Path<xx>(at_x(one, tx), tx),
+    unique_x: Path<end_x>(lift_x(at_x(one, tx)), one),
+    right_unit: Path<xy>(compose(f, one), f),
+    unique_y: Path<xy>(lift_y(pull_y(f, ty)), f)
+): lift_y(pull_y(compose(f, lift_x(tx)), ty)) == f
+proof by rewrite < id_x; rewrite(unique_x); rewrite(right_unit); exact(unique_y);
+
+// The value of m at tx determines m at every s, without requiring m
+// to preserve the chosen terminal elements.
+public theorem principal_encode_decode_at(
+    ax: Type, xy: Type, ay: Type, xa: Type, xx: Type, ya: Type, yx: Type, yy: Type,
+    tx: xx, ty: yy, s: xa, lift_x: fn(xa) -> ax, lift_y: fn(yx) -> xy,
+    m_a: fn(xa) -> ya, m_x: fn(xx) -> yx, compose: fn(xy, ax) -> ay,
+    pull_x: fn(ax, xx) -> xa, pull_y: fn(xy, yy) -> yx,
+    via_x: fn(ax, yx) -> ya, direct: fn(ay, yy) -> ya,
+    split_restriction: Path<ya>(direct(compose(lift_y(m_x(tx)), lift_x(s)), ty), via_x(lift_x(s), pull_y(lift_y(m_x(tx)), ty))),
+    lies_y: Path<yx>(pull_y(lift_y(m_x(tx)), ty), m_x(tx)),
+    natural_m: Path<ya>(m_a(pull_x(lift_x(s), tx)), via_x(lift_x(s), m_x(tx))),
+    lies_x: Path<xa>(pull_x(lift_x(s), tx), s)
+): direct(compose(lift_y(m_x(tx)), lift_x(s)), ty) == m_a(s)
+proof by rewrite(split_restriction); rewrite(lies_y); rewrite < natural_m; rewrite(lies_x); reflexivity;
+
+// The identity after the selected lift gives the identity action on s.
+public theorem principal_encode_id_at(
+    ax: Type, end_x: Type, xx: Type, xa: Type,
+    one: end_x, s: xa, tx: xx, lift_x: fn(xa) -> ax,
+    act: fn(end_x, ax) -> ax, pull_x: fn(ax, xx) -> xa,
+    id_after_lift: Path<ax>(act(one, lift_x(s)), lift_x(s)),
+    selected_lies_over: Path<xa>(pull_x(lift_x(s), tx), s)
+): pull_x(act(one, lift_x(s)), tx) == s
+proof by rewrite(id_after_lift); exact(selected_lies_over);
+
+// At s with lift p, the lift of the encoded image is f p. Hence
+// encoding the composite g f equals successive encoding at s.
+public theorem principal_encode_comp_at(
+    ax: Type, xy: Type, yz: Type, xz: Type, ay: Type, az: Type, ya: Type, yy: Type, za: Type, zz: Type,
+    p: ax, f: xy, g: yz, ty: yy, tz: zz,
+    gf: fn(yz, xy) -> xz, fp: fn(xy, ax) -> ay, via_x: fn(xz, ax) -> az, via_y: fn(yz, ay) -> az,
+    pull_y: fn(ay, yy) -> ya, pull_z: fn(az, zz) -> za, lift_y: fn(ya) -> ay,
+    selected_image: Path<ay>(lift_y(pull_y(fp(f, p), ty)), fp(f, p)),
+    assoc_encode: Path<az>(via_x(gf(g, f), p), via_y(g, fp(f, p)))
+): pull_z(via_x(gf(g, f), p), tz) == pull_z(via_y(g, lift_y(pull_y(fp(f, p), ty))), tz)
+proof by rewrite(selected_image); rewrite(assoc_encode); reflexivity;
+
+// A test arrow from the slice at a into Y is induced by f : a -> y.
+// Pulling a sieve back along m : Y -> X and then testing uses the
+// same arrow as testing first and pulling back along the decoded m.
+// This calculation takes the two whole-arrow laws as hypotheses.
+public theorem principal_test_pull_arrow(
+    ay: Type, yx: Type, ax: Type, slice_y: Type, y_to_x: Type, slice_x: Type,
+    f: ay, m: y_to_x,
+    encode_y: fn(ay) -> slice_y, encode_x: fn(ax) -> slice_x,
+    decode: fn(y_to_x) -> yx, encode: fn(yx) -> y_to_x,
+    in_base: fn(yx, ay) -> ax, in_stage: fn(y_to_x, slice_y) -> slice_x,
+    image_product: Path<slice_x>(encode_x(in_base(decode(m), f)), in_stage(encode(decode(m)), encode_y(f))),
+    recover_m: Path<y_to_x>(encode(decode(m)), m)
+): in_stage(m, encode_y(f)) == encode_x(in_base(decode(m), f))
+proof by rewrite(image_product); rewrite(recover_m); reflexivity;

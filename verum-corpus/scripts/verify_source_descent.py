@@ -45,6 +45,16 @@ NERVE_MUTATIONS = {
     "comparison_transports_entire_face": ("send_arrow(p(i), witness, face(i, h))", "face(i, h)"),
 }
 
+PRINCIPAL_MUTATIONS = {
+    "principal_restriction_lift": ("rewrite < restriction_law;", ""),
+    "principal_encode_natural": ("rewrite(assoc_natural);", ""),
+    "principal_decode_encode": ("rewrite(unique_x);", ""),
+    "principal_encode_decode_at": ("rewrite < natural_m;", ""),
+    "principal_encode_id_at": ("rewrite(id_after_lift);", ""),
+    "principal_encode_comp_at": ("rewrite(selected_image);", ""),
+    "principal_test_pull_arrow": ("rewrite(recover_m);", ""),
+}
+
 SUITES = {
     "descent": ("prop:restricted-idem-descent", "msfs-restricted-idem-descent-replay/1",
                 "restricted-idem-descent/descent.vr", MUTATIONS),
@@ -54,6 +64,8 @@ SUITES = {
              "equal-minima-lift/lift.vr", LIFT_MUTATIONS),
     "nerve": ("prop:common-factor-nerve", "msfs-common-factor-nerve-replay/1",
               "common-factor-nerve/nerve.vr", NERVE_MUTATIONS),
+    "principal": ("prop:principal-rebuild", "msfs-principal-rebuild-replay/1",
+                  "principal-rebuild/principal.vr", PRINCIPAL_MUTATIONS),
 }
 
 

@@ -180,7 +180,7 @@ class Wave2ProofsTests(unittest.TestCase):
 
         # 3. B2: Meta stabilization uses genuine finite tables, bitmask reflector, and 4 independence witnesses.
         b2 = _strip_line_comments((MSFS_DIR / "wave2_meta_stabilization.vr").read_text(encoding="utf-8"))
-        for sym in ("FinMeta2", "MetaGaugeEquiv2", "fm16_inj", "r_reflector", "FiniteSiteModel3", "is_toy_idem_valid", "is_idem_not1", "is_idem_not2", "is_idem_not3", "is_idem_not4"):
+        for sym in ("FinMeta2", "MetaGaugeEquiv2", "fm16_inj", "r_reflector", "FiniteSiteModel3", "is_toy_idem_valid", "is_idem_not1", "is_idem_not2", "is_idem_not3", "is_idem_not4", "fsm_thin_sites", "fsm_triangle", "fsm_second", "fsm_link", "idem4_pair"):
             self.assertIn(sym, b2)
 
         # 4. B3: Fib categoricity, Dual Actica 13-axiom core, and subcanonical sheaf barrier.

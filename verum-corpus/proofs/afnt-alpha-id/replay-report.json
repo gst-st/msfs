@@ -1,7 +1,7 @@
 {
   "profile": "msfs-afnt-source-replay/1",
   "checker_binary_sha256": "eab11c03a975a6e44850ffb3a3320eb700f13a40c29dd9dbc3f67c42d9755f94",
-  "paper_sha256": "9617e9aa413365379717e3dffdafb38cb7564876622a2e1e64152ae7433beb3d",
+  "paper_sha256": "26cbebd9ece616f83f9356299d014fa9e7c2aca727218e2fff164af5a50faf11",
   "correspondence": {
     "paper_sha256_matched": true,
     "paper_offset_matched": true,

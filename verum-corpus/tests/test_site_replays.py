@@ -7,6 +7,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
+    "principal-rebuild": ("principal-rebuild", "principal.vr"),
     "restricted-idem": ("restricted-idem-sites", "minimal_points.vr"),
     "restricted-idem-descent": ("restricted-idem-descent", "descent.vr"),
     "rebuilt-powerset-descent": ("rebuilt-powerset-descent", "rebuild.vr"),

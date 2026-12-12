@@ -21,6 +21,23 @@ python3 scripts/certification_inventory.py --require-clean-exports
 
 This hygiene gate currently fails on the retained scaffolds. A future successful hygiene check will still require independent logical replay and a faithful source-to-statement elaboration. Existing exports are retained as evidence and migration input; they must not be published as complete proof certificates.
 
+## Ordinary classifier sites
+
+For §9 the standalone finite model, the native proof terms and the ordinary Lean development have separate scopes.
+
+* The finite Verum tables compare marked partial orders with trivial covers. The separate witness test reads every field of the five tables, checks their premises and enumerates label choices and inverse-map pairs. The counterexamples include a common upper bound and a bijection that misses a nonidentity arrow.
+* Run the source replay command below with the two independent binaries. The principal suite checks the terminal-element calculations at three universe levels. It checks every source mutation and corrupts the proof body while keeping the statement. The pullback lemma takes two equalities of whole arrows as inputs.
+* From the repository root, run `bash scripts/check-lean.sh`. Lean constructs the ordinary comparison, derives the test on generators, and checks the idempotent and chain obstructions. The interpretation of the probe laws on the classifier category is in the paper.
+
+```sh
+python3 -B scripts/verify_source_descent.py --suite principal \
+  --checker /path/to/verum-source-replay --kernel /path/to/verum-proof
+python3 -B -m unittest discover -s tests
+bash tests/integration/proof_honesty_gate.sh
+```
+
+The structural gate checks the identities of flagged declarations and binds every proof in `proofs/` to retained records. A syntactic single-step flag, successful receipt verification and fresh kernel replay answer different questions.
+
 ## Verification contracts
 
 For each theorem, certification needs:
