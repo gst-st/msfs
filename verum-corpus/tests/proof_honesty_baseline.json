@@ -1,30 +1,29 @@
 {
-  "_comment": "MSFS proof-honesty baseline (schema v3, 2026-11-25 Wave 1 Iteration 2). Synchronizes commit 758a322 strata.vr ontology audit (by_lineage_min.msfs.theorem_axiom_only: 21 -> 20) and tracks 17 genuine zero-axiom Track A multi-step theorems (`src/theorems/msfs/wave1_*.vr`) plus 3 Track B closed Pi/Id multi-step theorems (`proofs/afnt-alpha-id/`). Never weakens theorem_no_proof_body=0, theorem_trivial_true=0, or axiom_placeholder<=43.",
+  "_comment": "The CLI classifies some one-step checked proofs as theorem_axiom_only. Treat this as a ceiling, never a proof count. Keep the quarantined lineage separate. Native proof replay is required.",
   "_audit_command": "verum audit --proof-honesty",
-  "_baseline_date": "2026-11-25",
-  "_baseline_iteration": "M4.1 Iteration 2 (substantive Track A 4 wave1 modules + Track B direct .vr->AST Pi/Id kernel + P0 Lifecycle.Postulate)",
+  "_baseline_date": "2026-12-12",
+  "_baseline_iteration": "MSFS restricted sites, comparison and common factors",
   "schema_version": 3,
   "totals_min": {
-    "_invariant": "running totals must satisfy: total[k] >= totals_min[k] for monotone metrics, total[k] <= totals_max[k] for the trivial counters.",
-    "theorem_multi_step": 36,
-    "theorem_axiom_only": 21
+    "theorem_multi_step": 103
   },
   "totals_max": {
     "axiom_placeholder": 43,
     "theorem_no_proof_body": 0,
-    "theorem_trivial_true": 0
+    "theorem_trivial_true": 0,
+    "theorem_axiom_only": 28
   },
   "by_lineage_min": {
     "msfs": {
-      "theorem_multi_step": 33,
-      "theorem_axiom_only": 20
+      "theorem_multi_step": 83
     }
   },
   "by_lineage_max": {
     "msfs": {
       "axiom_placeholder": 43,
       "theorem_no_proof_body": 0,
-      "theorem_trivial_true": 0
+      "theorem_trivial_true": 0,
+      "theorem_axiom_only": 20
     }
   }
 }

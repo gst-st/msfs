@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the conditional Verum lemmas for restricted-stage descent and rebuilding."""
+"""Replay the conditional Verum lemmas for restricted-stage descent, rebuilding and site comparisons."""
 import argparse
 import copy
 import json
@@ -29,11 +29,31 @@ REBUILD_MUTATIONS = {
         "reflected(representative(a), representative(b), same_first)", "same_first"),
 }
 
+LIFT_MUTATIONS = {
+    "inverse_hom_composition": ("rewrite(forward_law);", ""),
+    "inverse_hom_unit": ("rewrite < forward_unit;", ""),
+    "reflect_gauge_by_conjugation": ("preserve_back(send(f), h)", "h"),
+    "transported_sieve_closed": ("rewrite(inverse_law);", ""),
+    "reflect_cover_on_sieve": ("preserve_cover(direct(s), h)", "h"),
+    "reflect_endomorphism_square": ("rewrite(target_square);", ""),
+    "retract_transfers_probe_cover": ("rewrite < split;", ""),
+}
+
+NERVE_MUTATIONS = {
+    "factor_through_observed_class": ("rewrite(inverse_at_x);", ""),
+    "common_arrow_identifies_atom_paths": ("rewrite(factor_j);", ""),
+    "comparison_transports_entire_face": ("send_arrow(p(i), witness, face(i, h))", "face(i, h)"),
+}
+
 SUITES = {
     "descent": ("prop:restricted-idem-descent", "msfs-restricted-idem-descent-replay/1",
                 "restricted-idem-descent/descent.vr", MUTATIONS),
     "rebuild": ("prop:rebuilt-powerset-descent", "msfs-rebuilt-powerset-descent-replay/1",
                 "rebuilt-powerset-descent/rebuild.vr", REBUILD_MUTATIONS),
+    "lift": ("prop:equal-minima-lift", "msfs-equal-minima-lift-replay/1",
+             "equal-minima-lift/lift.vr", LIFT_MUTATIONS),
+    "nerve": ("prop:common-factor-nerve", "msfs-common-factor-nerve-replay/1",
+              "common-factor-nerve/nerve.vr", NERVE_MUTATIONS),
 }
 
 

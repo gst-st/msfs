@@ -11,14 +11,12 @@
 #   2. Any new theorem-no-proof-body row (theorem declared without `proof {}`).
 #   3. theorem_multi_step counter dropped below baseline (somebody converted
 #      an honest @theorem back to @axiom or trivialised the proof body).
-#   4. theorem_axiom_only counter dropped below baseline (similar).
+#   4. theorem_axiom_only counter exceeds its global or lineage ceiling.
 #   5. axiom_placeholder counter rose above baseline (theorem stripped to axiom).
 #   6. Any per-lineage (msfs / diakrisis) version of the above.
 #
-# A green run means: no regression. Increases in theorem-* counts and
-# decreases in axiom-placeholder are always welcome — the baseline can
-# be re-frozen via `make refresh-honesty-baseline` once those gains are
-# stable.
+# This gate checks structural regression. The CLI counts some short checked
+# proofs as axiom-only. Never infer proof validity from these counters.
 # =============================================================================
 
 set -euo pipefail
@@ -48,6 +46,14 @@ b = json.load(open(baseline_path))
 l = json.load(open(live_path))
 
 failures = []
+# Missing counts must not be interpreted as clean scans. The CLI omits
+# some zero counters per lineage, but supplies all global counters.
+for key in set(b["totals_min"]) | set(b["totals_max"]):
+    if not key.startswith("_") and type(l.get("totals", {}).get(key)) is not int:
+        sys.exit(f"Missing or invalid global audit counter: {key}")
+for name in set(b["by_lineage_min"]) | set(b["by_lineage_max"]):
+    if name not in l.get("by_lineage", {}):
+        sys.exit(f"Missing audit lineage: {name}")
 
 # Monotone-up counters (must not drop below baseline_min).
 for key, expected in b.get("totals_min", {}).items():
@@ -148,7 +154,7 @@ for key, expected in b.get("totals_max", {}).items():
     if key.startswith("_"):
         continue
     live = l.get("totals", {}).get(key, 0)
-    if live < expected:
+    if key != "theorem_axiom_only" and live < expected:
         gains.append(f"  + totals[{key}]: baseline {expected} -> live {live} (DOWN)")
 
 if gains:

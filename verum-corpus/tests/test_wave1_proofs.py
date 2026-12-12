@@ -157,7 +157,10 @@ class Wave1ProofsTests(unittest.TestCase):
         msfs_min = baseline["by_lineage_min"]["msfs"]
         msfs_max = baseline["by_lineage_max"]["msfs"]
         self.assertGreaterEqual(msfs_min["theorem_multi_step"], 33)
-        self.assertEqual(msfs_min["theorem_axiom_only"], 20)
+        self.assertNotIn("theorem_axiom_only", msfs_min)
+        self.assertNotIn("theorem_axiom_only", baseline["totals_min"])
+        self.assertLessEqual(msfs_max["theorem_axiom_only"], 20)
+        self.assertLessEqual(baseline["totals_max"]["theorem_axiom_only"], 28)
         self.assertLessEqual(msfs_max["axiom_placeholder"], 43)
         self.assertEqual(msfs_max["theorem_no_proof_body"], 0)
         self.assertEqual(msfs_max["theorem_trivial_true"], 0)

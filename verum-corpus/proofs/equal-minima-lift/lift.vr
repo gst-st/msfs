@@ -1,0 +1,92 @@
+// MSFS §9, prop:equal-minima-lift. Each law is at the indicated objects
+// of the two skeletons. All witnesses are ordinary functions and paths.
+// The independent verifier checks the elaborated Pi and identity eliminators.
+
+// Forward preservation and the inverse laws on three hom-sets force the
+// inverse map to preserve the composite of any composable target arrows.
+public theorem inverse_hom_composition(
+    ab: Type, bc: Type, ac: Type, uv: Type, vw: Type, uw: Type,
+    comp: fn(bc, ab) -> ac, join: fn(vw, uv) -> uw,
+    left: fn(ab) -> uv, right: fn(bc) -> vw, out: fn(ac) -> uw,
+    unleft: fn(uv) -> ab, unright: fn(vw) -> bc, unout: fn(uw) -> ac,
+    u: uv, v: vw,
+    recover: Path<ac>(unout(out(comp(unright(v), unleft(u)))), comp(unright(v), unleft(u))),
+    forward_law: Path<uw>(out(comp(unright(v), unleft(u))), join(right(unright(v)), left(unleft(u)))),
+    recover_u: Path<uv>(left(unleft(u)), u), recover_v: Path<vw>(right(unright(v)), v)
+): comp(unright(v), unleft(u)) == unout(join(v, u))
+proof by rewrite < recover; rewrite(forward_law); rewrite(recover_u); rewrite(recover_v); reflexivity;
+
+// At an endomorphism hom-set, the inverse carries the target unit back
+// to the source unit by faithfulness at the identity.
+public theorem inverse_hom_unit(
+    a: Type, b: Type, send: fn(a) -> b, back: fn(b) -> a, one_a: a, one_b: b,
+    forward_unit: Path<b>(send(one_a), one_b), recover_one: Path<a>(back(send(one_a)), one_a)
+): back(one_b) == one_a
+proof by rewrite < forward_unit; exact(recover_one);
+
+// A functor and a marked quasi-inverse reflect gauges when the two
+// components of the comparison can be used to conjugate a marked arrow.
+public theorem reflect_gauge_by_conjugation(
+    ab: Type, uv: Type, lifted: Type, gauge: fn(ab) -> Type,
+    marked: fn(uv) -> Type, lifted_gauge: fn(lifted) -> Type,
+    send: fn(ab) -> uv, back: fn(uv) -> lifted, conjugate: fn(lifted) -> ab,
+    preserve_back: fn<y: meta uv>(marked(y)) -> lifted_gauge(back(y)),
+    transport: fn<z: meta lifted>(lifted_gauge(z)) -> gauge(conjugate(z)),
+    f: ab, comparison: Path<ab>(conjugate(back(send(f))), f), h: marked(send(f))
+): gauge(f)
+proof by rewrite < comparison; exact(transport(back(send(f)), preserve_back(send(f), h)));
+
+// For a sieve incoming at w, membership in the transported sieve is
+// membership of the inverse image. Its restriction law follows from the
+// inverse composition equation and the original sieve's downward closure.
+public theorem transported_sieve_closed(
+    ab: Type, bc: Type, ac: Type, uv: Type, vw: Type, uw: Type,
+    comp: fn(bc, ab) -> ac, join: fn(vw, uv) -> uw,
+    unleft: fn(uv) -> ab, unright: fn(vw) -> bc, unout: fn(uw) -> ac,
+    at_b: fn(bc) -> Type, at_a: fn(ac) -> Type,
+    down: fn<g: meta bc, f: meta ab>(at_b(g)) -> at_a(comp(g, f)),
+    u: uv, v: vw, inverse_law: Path<ac>(unout(join(v, u)), comp(unright(v), unleft(u))),
+    member: at_b(unright(v))
+): at_a(unout(join(v, u)))
+proof by rewrite(inverse_law); exact(down(unright(v), unleft(u), member));
+
+// Cover preservation by the inverse gives cover reflection when the
+// sieve transport has a left inverse on the given source sieve.
+public theorem reflect_cover_on_sieve(
+    sieves: Type, target_sieves: Type, cover: fn(sieves) -> Type,
+    target_cover: fn(target_sieves) -> Type,
+    direct: fn(sieves) -> target_sieves, inverse: fn(target_sieves) -> sieves,
+    preserve_cover: fn<t: meta target_sieves>(target_cover(t)) -> cover(inverse(t)),
+    s: sieves, sieve_roundtrip: Path<sieves>(inverse(direct(s)), s), h: target_cover(direct(s))
+): cover(s)
+proof by rewrite < sieve_roundtrip; exact(preserve_cover(direct(s), h));
+
+// The square law at the image of f forces it at f. Thus a hom comparison
+// from the one-object cyclic group of order four to the Klein four-group
+// would force the square of a generator to be the identity.
+public theorem reflect_endomorphism_square(
+    a: Type, b: Type, mul_a: fn(a, a) -> a, mul_b: fn(b, b) -> b,
+    send: fn(a) -> b, back: fn(b) -> a, one_a: a, one_b: b, f: a,
+    recover_square: Path<a>(back(send(mul_a(f, f))), mul_a(f, f)),
+    square_map: Path<b>(send(mul_a(f, f)), mul_b(send(f), send(f))),
+    target_square: Path<b>(mul_b(send(f), send(f)), one_b),
+    unit_map: Path<b>(send(one_a), one_b), recover_id: Path<a>(back(send(one_a)), one_a)
+): mul_a(f, f) == one_a
+proof by rewrite < recover_square; rewrite(square_map); rewrite(target_square);
+    rewrite < unit_map; exact(recover_id);
+
+// For q --i--> p --r--> q a retract, a sieve covering all arrows
+// from p also contains f : q -> x, by precomposing f r with i.
+public theorem retract_transfers_probe_cover(
+    qp: Type, pq: Type, qq: Type, px: Type, qx: Type,
+    i: qp, r: pq, one_q: qq, f: qx,
+    compose: fn(pq, qp) -> qq, via: fn(qx, pq) -> px,
+    act: fn(qx, qq) -> qx, restrict: fn(px, qp) -> qx,
+    at_p: fn(px) -> Type, at_q: fn(qx) -> Type,
+    cover_p: at_p(via(f, r)),
+    closed: fn<g: meta px, u: meta qp>(at_p(g)) -> at_q(restrict(g, u)),
+    assoc: Path<qx>(restrict(via(f, r), i), act(f, compose(r, i))),
+    split: Path<qq>(compose(r, i), one_q), unit_q: Path<qx>(act(f, one_q), f)
+): at_q(f)
+proof by rewrite < unit_q; rewrite < split; rewrite < assoc;
+    exact(closed(via(f, r), i, cover_p));

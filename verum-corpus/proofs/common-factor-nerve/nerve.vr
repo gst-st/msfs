@@ -1,0 +1,46 @@
+// MSFS §9, prop:common-factor-nerve. Hom(a,b) has type ab.
+// A bounded source supplies 0 -> x -> 1, with images u, v and common
+// composite k. Reroute this arrow in the base through any observation
+// b isomorphic to x. Only the indicated side of the inverse is needed.
+public theorem factor_through_observed_class(
+    sx: Type, xt: Type, sb: Type, bt: Type, st: Type, xb: Type, bx: Type, xx: Type,
+    u: sx, v: xt, k: st, e: bx, inverse: xb, one: xx,
+    to_b: fn(xb, sx) -> sb, from_b: fn(xt, bx) -> bt,
+    through_b: fn(bt, sb) -> st, through_x: fn(xt, sx) -> st,
+    inner: fn(bx, sb) -> sx, cancel: fn(bx, xb) -> xx, act: fn(xx, sx) -> sx,
+    outer_assoc: Path<st>(through_b(from_b(v, e), to_b(inverse, u)), through_x(v, inner(e, to_b(inverse, u)))),
+    inner_assoc: Path<sx>(inner(e, to_b(inverse, u)), act(cancel(e, inverse), u)),
+    inverse_at_x: Path<xx>(cancel(e, inverse), one),
+    left_unit: Path<sx>(act(one, u), u), functorial: Path<st>(through_x(v, u), k)
+): through_b(from_b(v, e), to_b(inverse, u)) == k
+proof by rewrite(outer_assoc); rewrite(inner_assoc); rewrite(inverse_at_x);
+    rewrite(left_unit); exact(functorial);
+
+// The middle object of a factorization may vary with the atom. The composite
+// of each length-two path in the free diamond with all such paths equated
+// must give the same base arrow. The two middle objects may be distinct.
+public theorem common_arrow_identifies_atom_paths(
+    indices: Type, member: fn(indices) -> Type, incoming: fn(indices) -> Type, outgoing: fn(indices) -> Type, st: Type,
+    lower: fn<i: meta indices>(member(i)) -> incoming(i), upper: fn<i: meta indices>(member(i)) -> outgoing(i),
+    compose: fn<i: meta indices>(outgoing(i), incoming(i)) -> st,
+    k: st, i: indices, j: indices, hi: member(i), hj: member(j),
+    factor_i: Path<st>(compose(i, upper(i, hi), lower(i, hi)), k),
+    factor_j: Path<st>(compose(j, upper(j, hj), lower(j, hj)), k)
+): compose(i, upper(i, hi), lower(i, hi)) == compose(j, upper(j, hj), lower(j, hj))
+proof by rewrite(factor_i); rewrite(factor_j); reflexivity;
+
+// A simplex is witnessed by a single upper object for the entire family.
+// Move all observations with one functor, using one direction of mutual
+// reachability at each chosen representative of a minimal class.
+// Apply this construction to the quasi-inverse for reflection.
+public theorem comparison_transports_entire_face(
+    indices: Type, member: fn(indices) -> Type, source: Type, target: Type,
+    edge: fn(source, source) -> Type, other: fn(target, target) -> Type,
+    send: fn(source) -> target, p: fn(indices) -> source, q: fn(indices) -> target,
+    compose: fn<a: meta target, b: meta target, c: meta target>(other(a, b), other(b, c)) -> other(a, c),
+    send_arrow: fn<a: meta source, b: meta source>(edge(a, b)) -> other(send(a), send(b)),
+    select: fn<i: meta indices>(member(i)) -> other(q(i), send(p(i))),
+    witness: source, face: fn<i: meta indices>(member(i)) -> edge(p(i), witness)
+): forall (i: indices). forall (h: member(i)). other(q(i), send(witness))
+proof by intro(i, h); exact(compose(q(i), send(p(i)), send(witness), select(i, h),
+    send_arrow(p(i), witness, face(i, h))));

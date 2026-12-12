@@ -1,17 +1,17 @@
 {
-  "_quarantine_note": "Generated live from `verum audit --proof-honesty --format json`. Legacy `43` axiom_placeholder declarations and `20` axiom_only theorems in `src/theorems/msfs/` remain QUARANTINED (`Lifecycle.Postulate(\"unverified-schematic\")`) with zero discharge authority. Only `src/theorems/msfs/wave1_*.vr` (17 multi-step zero-axiom theorems), `proofs/ss-membership/` (2 theorems), and `proofs/afnt-alpha-id/` (3 theorems) carry constructive/Pi-Id proof content.",
+  "_quarantine_note": "CLI structural inventory only. All 43 schematic axioms and 20 axiom-only results of the MSFS lineage remain quarantined. The global count also includes eight short declarations in proofs/. Use the corresponding replay reports for actual proof evidence.",
   "schema_version": 1,
-  "scanned_files": 30,
+  "scanned_files": 46,
   "totals": {
     "axiom_placeholder": 43,
     "theorem_no_proof_body": 0,
     "theorem_trivial_true": 0,
-    "theorem_axiom_only": 22,
-    "theorem_multi_step": 36
+    "theorem_axiom_only": 28,
+    "theorem_multi_step": 103
   },
   "by_lineage": {
     "msfs": {
-      "theorem_multi_step": 33,
+      "theorem_multi_step": 83,
       "theorem_axiom_only": 20,
       "axiom_placeholder": 43
     },
@@ -47,6 +47,190 @@
       "file": "proofs/afnt-alpha-id/route1a_retraction.vr"
     },
     {
+      "name": "minimal_point_representation",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem/minimal_points.vr"
+    },
+    {
+      "name": "minimal_point_unique_label",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem/minimal_points.vr"
+    },
+    {
+      "name": "predecessor_of_minimal_point",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem/minimal_points.vr"
+    },
+    {
+      "name": "comparison_preserves_minimality",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem/minimal_points.vr"
+    },
+    {
+      "name": "covered_points_are_minimal",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem/minimal_points.vr"
+    },
+    {
+      "name": "observed_point_arrow_reflects_label",
+      "kind": "theorem-axiom-only",
+      "apply_count": 1,
+      "let_bindings": 0,
+      "proof_body_steps": 1,
+      "file": "proofs/restricted-idem-descent/descent.vr"
+    },
+    {
+      "name": "comparison_transports_matching_pair",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "proofs/restricted-idem-descent/descent.vr"
+    },
+    {
+      "name": "matching_glue_round_trip",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/restricted-idem-descent/descent.vr"
+    },
+    {
+      "name": "equal_restrictions_erase_global_distinction",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "proofs/restricted-idem-descent/descent.vr"
+    },
+    {
+      "name": "inverse_hom_composition",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "inverse_hom_unit",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "reflect_gauge_by_conjugation",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "transported_sieve_closed",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "reflect_cover_on_sieve",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "reflect_endomorphism_square",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "retract_transfers_probe_cover",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "proofs/equal-minima-lift/lift.vr"
+    },
+    {
+      "name": "factor_through_observed_class",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "proofs/common-factor-nerve/nerve.vr"
+    },
+    {
+      "name": "common_arrow_identifies_atom_paths",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/common-factor-nerve/nerve.vr"
+    },
+    {
+      "name": "comparison_transports_entire_face",
+      "kind": "theorem-multi-step",
+      "apply_count": 2,
+      "let_bindings": 0,
+      "proof_body_steps": 2,
+      "file": "proofs/common-factor-nerve/nerve.vr"
+    },
+    {
+      "name": "restriction_preserves_inverse_equation",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/rebuilt-powerset-descent/rebuild.vr"
+    },
+    {
+      "name": "gluing_reflects_inverse_equation",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "proofs/rebuilt-powerset-descent/rebuild.vr"
+    },
+    {
+      "name": "compared_minima_reflect_completed_class",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "proofs/rebuilt-powerset-descent/rebuild.vr"
+    },
+    {
+      "name": "kernel_quotient_injects_through_minima",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "proofs/rebuilt-powerset-descent/rebuild.vr"
+    },
+    {
       "name": "ss_witness_membership",
       "kind": "theorem-axiom-only",
       "apply_count": 1,
@@ -61,6 +245,54 @@
       "let_bindings": 0,
       "proof_body_steps": 1,
       "file": "proofs/ss-membership/formal.vr"
+    },
+    {
+      "name": "wave2_i_fragment_w2_separation",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
+    },
+    {
+      "name": "wave2_i_fragment_w1_canonical_inclusion",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
+    },
+    {
+      "name": "wave2_t233_strict_vs_isocomma",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
+    },
+    {
+      "name": "wave2_i4a_diamond_no_right_adjoint",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
+    },
+    {
+      "name": "wave2_i4a_f_bang_breaks_pullback",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
+    },
+    {
+      "name": "wave2_i4a_strict_pb_bc_failure",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_intensional_i_fragment.vr"
     },
     {
       "name": "msfs_lemma_A_1_kelly_2_categorical",
@@ -135,6 +367,70 @@
       "file": "src/theorems/msfs/categorical_preliminaries.vr"
     },
     {
+      "name": "wave2_cm1_bf3_ore_failure",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_cm2_bf4_cancellation_failure",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_cm3_r2_phi_iota1_refutation",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_perf2_ez2_gluing_and_bc",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_cm4_capped_2cat_obstruction",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_oac5_definitional_conservativity",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_ac_oc_2cat_perf.vr"
+    },
+    {
+      "name": "wave2_thm_meta_cat_fib_local_equiv",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_meta_fib_categoricity.vr"
+    },
+    {
+      "name": "wave2_fib_independence_countermodels",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave2_meta_fib_categoricity.vr"
+    },
+    {
       "name": "msfs_theorem_11_1_subsumption_reduction",
       "kind": "axiom-placeholder",
       "apply_count": 0,
@@ -159,6 +455,46 @@
       "file": "src/theorems/msfs/no_go_subsumption.vr"
     },
     {
+      "name": "wave3_tariff_semilattice_and_diag_pb_obstruction",
+      "kind": "theorem-multi-step",
+      "apply_count": 7,
+      "let_bindings": 0,
+      "proof_body_steps": 7,
+      "file": "src/theorems/msfs/wave3_certificate_adequacy.vr"
+    },
+    {
+      "name": "wave3_adeq2cat_conical_noncancellation_and_w2",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave3_certificate_adequacy.vr"
+    },
+    {
+      "name": "wave3_cm_adeq_1_to_4_independence",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave3_certificate_adequacy.vr"
+    },
+    {
+      "name": "wave3_letbind_dag_vs_tree_actcost_gap",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave3_certificate_adequacy.vr"
+    },
+    {
+      "name": "wave3_php_exact_crossovers",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave3_certificate_adequacy.vr"
+    },
+    {
       "name": "msfs_theorem_5_1_afnt_alpha",
       "kind": "theorem-multi-step",
       "apply_count": 4,
@@ -173,6 +509,38 @@
       "let_bindings": 0,
       "proof_body_steps": 1,
       "file": "src/theorems/msfs/afnt_alpha.vr"
+    },
+    {
+      "name": "wave2_q3_d3_strong_dialetheia_non_explosive",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_q3_witnesses.vr"
+    },
+    {
+      "name": "wave2_q3_d3_no_proper_subalgebra",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_q3_witnesses.vr"
+    },
+    {
+      "name": "wave2_q3_bz2_lawvere_counterexample",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_q3_witnesses.vr"
+    },
+    {
+      "name": "wave2_q3_precedence_partition_sound",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_q3_witnesses.vr"
     },
     {
       "name": "msfs_definition_9_1_meta_cls",
@@ -237,6 +605,38 @@
       "let_bindings": 0,
       "proof_body_steps": 1,
       "file": "src/theorems/msfs/meta_classification.vr"
+    },
+    {
+      "name": "wave2_b1_adjoint_triple_separation",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_b1_stabilization.vr"
+    },
+    {
+      "name": "wave2_b1_tau0_breaks_rezk_completeness",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_b1_stabilization.vr"
+    },
+    {
+      "name": "wave2_b1_unbounded_depth_separation",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_b1_stabilization.vr"
+    },
+    {
+      "name": "wave2_b1_metric_exchange_law",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave2_b1_stabilization.vr"
     },
     {
       "name": "msfs_theorem_8_1_universe_reduction",
@@ -405,6 +805,78 @@
       "let_bindings": 0,
       "proof_body_steps": 5,
       "file": "src/theorems/msfs/wave1_diakrisis_2cat_core.vr"
+    },
+    {
+      "name": "wave3_general_left_null_refutation",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_parametric_bezout_variety_elimination",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_ordered_tuple_cofactor_left_null",
+      "kind": "theorem-multi-step",
+      "apply_count": 9,
+      "let_bindings": 0,
+      "proof_body_steps": 9,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_ordered_tuple_cramer_and_sign",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_pivoted_bareiss_zero_leading_minor",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_degree1_ips_alggate_bounds",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave3_rabinowitsch_parametric_ips_no_inversion",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave3_left_null_ips.vr"
+    },
+    {
+      "name": "wave2_subcanonical_preserves_cofinal_nonrep",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_subcanonical_sheaf_barrier.vr"
+    },
+    {
+      "name": "wave2_coarse_topology_collapses_to_terminal",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_subcanonical_sheaf_barrier.vr"
     },
     {
       "name": "wave1_a1_ez2_bf4_nonvacuity",
@@ -607,6 +1079,62 @@
       "file": "src/theorems/msfs/five_axis.vr"
     },
     {
+      "name": "wave2_b2_fin_meta2_gauge_equivalence",
+      "kind": "theorem-multi-step",
+      "apply_count": 6,
+      "let_bindings": 0,
+      "proof_body_steps": 6,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_exp_tower_and_pigeonhole_separation",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_m2_base_id_obstruction",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_m3_r_reflector_closure_laws",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_m3_r_reflector_join_failure",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_idem_joint_realizable",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
+      "name": "wave2_b2_idem_clauses_independent",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_meta_stabilization.vr"
+    },
+    {
       "name": "msfs_consequence_univalent_foundations",
       "kind": "theorem-axiom-only",
       "apply_count": 1,
@@ -693,6 +1221,62 @@
       "let_bindings": 0,
       "proof_body_steps": 0,
       "file": "src/theorems/msfs/paraconsistent.vr"
+    },
+    {
+      "name": "wave2_q2_candidates_plural_nonmax",
+      "kind": "theorem-multi-step",
+      "apply_count": 5,
+      "let_bindings": 0,
+      "proof_body_steps": 5,
+      "file": "src/theorems/msfs/wave2_q2_completeness.vr"
+    },
+    {
+      "name": "wave2_q2_casm_realizer_obstruction",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_q2_completeness.vr"
+    },
+    {
+      "name": "wave2_q2_diagonal_escape_4",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_q2_completeness.vr"
+    },
+    {
+      "name": "wave2_q2_relative_completeness_basis4",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_q2_completeness.vr"
+    },
+    {
+      "name": "wave2_actica_six_positive_implications",
+      "kind": "theorem-multi-step",
+      "apply_count": 3,
+      "let_bindings": 0,
+      "proof_body_steps": 3,
+      "file": "src/theorems/msfs/wave2_dual_actica_2cat_core.vr"
+    },
+    {
+      "name": "wave2_actica_shift2cat_all_13",
+      "kind": "theorem-multi-step",
+      "apply_count": 4,
+      "let_bindings": 0,
+      "proof_body_steps": 4,
+      "file": "src/theorems/msfs/wave2_dual_actica_2cat_core.vr"
+    },
+    {
+      "name": "wave2_actica_seven_countermodels",
+      "kind": "theorem-multi-step",
+      "apply_count": 9,
+      "let_bindings": 0,
+      "proof_body_steps": 9,
+      "file": "src/theorems/msfs/wave2_dual_actica_2cat_core.vr"
     },
     {
       "name": "wave1_r12_grade_monotone_and_iso_invariant",

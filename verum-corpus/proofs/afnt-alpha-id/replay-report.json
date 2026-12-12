@@ -1,7 +1,7 @@
 {
   "profile": "msfs-afnt-source-replay/1",
-  "checker_binary_sha256": "ad9f316984d978541894a20aac197a8fc50dc4adf71d37ece48eb43898c78e00",
-  "paper_sha256": "a7c41044fcf4a1153bb36277d705dd0501793829314799ca8dfa4c9637675287",
+  "checker_binary_sha256": "eab11c03a975a6e44850ffb3a3320eb700f13a40c29dd9dbc3f67c42d9755f94",
+  "paper_sha256": "9617e9aa413365379717e3dffdafb38cb7564876622a2e1e64152ae7433beb3d",
   "correspondence": {
     "paper_sha256_matched": true,
     "paper_offset_matched": true,
@@ -34,10 +34,10 @@
       "declaration": "afnt_alpha_zero_id_refutation",
       "universe": 0,
       "source_sha256": "db583982ce3420d8086a6f4a44e06f83eeb6c70bd9400ec16cb22a6f068f7331",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -65,10 +65,10 @@
       "declaration": "afnt_alpha_zero_id_refutation",
       "universe": 1,
       "source_sha256": "3c81d6045844782e299dec327bccb1654f8c82ab52b2a7b86e9fa304ef4eb3d0",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -96,10 +96,10 @@
       "declaration": "afnt_alpha_zero_id_refutation",
       "universe": 2,
       "source_sha256": "8f14dcab1aa935f8ad76ac6ceca9934b664f0893719958f06f9737f7d5deefda",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -127,10 +127,10 @@
       "declaration": "lawvere_diagonal_fixed_point",
       "universe": 0,
       "source_sha256": "8837c10123025165db34c40099ccb39aa65a2dbbe306698938eee9e3e4b08715",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -158,10 +158,10 @@
       "declaration": "lawvere_diagonal_fixed_point",
       "universe": 1,
       "source_sha256": "f9d3909c61446fc1f057a543f2e7ce96da60808ba6455b3a87ea22aecbe69388",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -189,10 +189,10 @@
       "declaration": "lawvere_diagonal_fixed_point",
       "universe": 2,
       "source_sha256": "e74dd0a4a2f888b965b981db5731010cf99504af35b35ba2d7284ade11de1da0",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -220,10 +220,10 @@
       "declaration": "dual_afnt_route1a_retraction_refutation",
       "universe": 0,
       "source_sha256": "7226924f0eb04887d450e56d6df7bccfa42c29a403d64c5efeb1148454d4f4e3",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -251,10 +251,10 @@
       "declaration": "dual_afnt_route1a_retraction_refutation",
       "universe": 1,
       "source_sha256": "9e85236a921e165b0dcb7e3756b08c88936492c8d495654702aae8180233f915",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {
@@ -282,10 +282,10 @@
       "declaration": "dual_afnt_route1a_retraction_refutation",
       "universe": 2,
       "source_sha256": "be6c8467259bae4fd9430faa43394de4d43c013d23778c4daca73cafc35e19ba",
-      "elaborator": "864d825e6a61e73662d762d2652982546023dc2eb26f46109587ebbef6202051",
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
       "native": {
         "profile": "verum-native/1",
-        "checker": "00de7de19c89067551289ad813a5e04e2bf48e408472249a7a62239ca1f9d879",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
         "accepted": true,
         "outcome": "accepted",
         "limits": {

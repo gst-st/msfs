@@ -1,0 +1,586 @@
+{
+  "profile": "msfs-common-factor-nerve-replay/1",
+  "checker_binary_sha256": "eab11c03a975a6e44850ffb3a3320eb700f13a40c29dd9dbc3f67c42d9755f94",
+  "source_sha256": "a29cb722f11336fec4c041dcbacebf1d75137f48ac46a58226d568f0bb48bcf0",
+  "paper_sha256": "9617e9aa413365379717e3dffdafb38cb7564876622a2e1e64152ae7433beb3d",
+  "proposition_and_proof_sha256": "24f328bc6d324d566d42e793b1ee6198d5c1ec4b92118b31991392116945bad3",
+  "cases": [
+    {
+      "declaration": "factor_through_observed_class",
+      "universe": 0,
+      "source": {
+        "sha256": "a29cb722f11336fec4c041dcbacebf1d75137f48ac46a58226d568f0bb48bcf0",
+        "declaration": "factor_through_observed_class",
+        "span": {
+          "start": 274,
+          "end": 1150,
+          "sha256": "fdc6d1e2bfcd205420dbaa7853f3adc84456c86f83565e78818a8d34ba260f91"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "693e69f5e291e76c72026b7a9388aed61f81cd05f36ccf66d57f051509e0bd12",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "1ed592fdd1e116ab51a977ca1d3b7afc897b1afc186cb1e93616eeb446702ab2",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(inverse_at_x);",
+        "replacement": "",
+        "source": {
+          "sha256": "b985dab448b6f0671f85a067fcfdb5e86093575f108883e434c7f878c315b852",
+          "declaration": "factor_through_observed_class",
+          "span": {
+            "start": 274,
+            "end": 1128,
+            "sha256": "6142004d11561974909e153e7c60ffc5b291d18415315ceb67553ff3a9dc6833"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "common_arrow_identifies_atom_paths",
+      "universe": 0,
+      "source": {
+        "sha256": "a29cb722f11336fec4c041dcbacebf1d75137f48ac46a58226d568f0bb48bcf0",
+        "declaration": "common_arrow_identifies_atom_paths",
+        "span": {
+          "start": 1379,
+          "end": 2069,
+          "sha256": "160fa3f391496ee2f671f66938507366f7e5559f1bfee6932a74c005478ff269"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "a36d818c936e618ea7ecc17a50bbd6d0fe924c5c07f0866c0d94131915e7ce2f",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "f72500b977cc6478e90db7f14f628d5bbc139327174ae3fe820796bba158d036",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(factor_j);",
+        "replacement": "",
+        "source": {
+          "sha256": "51b361dce7264f3799a4fd8035a17fc8dad1c7628f4d3d45f393f0312aefe040",
+          "declaration": "common_arrow_identifies_atom_paths",
+          "span": {
+            "start": 1379,
+            "end": 2051,
+            "sha256": "d3478b005656244e61d225e9c5f816d2e7410af15b0fd55c21c435a9a3673aad"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Id { ty: Var(10), lhs: Var(6), rhs: App(App(App(Var(7), Var(4)), App(App(Var(8), Var(4)), Var(2))), App(App(Var(9), Var(4)), Var(2))) }, actual: Id { ty: Var(10), lhs: Var(6), rhs: Var(6) } }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_transports_entire_face",
+      "universe": 0,
+      "source": {
+        "sha256": "a29cb722f11336fec4c041dcbacebf1d75137f48ac46a58226d568f0bb48bcf0",
+        "declaration": "comparison_transports_entire_face",
+        "span": {
+          "start": 2348,
+          "end": 3181,
+          "sha256": "7ef9d6806ebdf4bfd9e638aef0e65f65a79018d1bc6a6efecd30270f11f5b43f"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "121b836c8da18a0b5763e9d8cb2969ebb9b7f0e97ad747c0ce5be9407180b309",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "a00bab9719b67e0a62c599543cbab84f0cbdaa1eb2a5de04232ac22dd5655d2d",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "send_arrow(p(i), witness, face(i, h))",
+        "replacement": "face(i, h)",
+        "source": {
+          "sha256": "1c57e0ce62aa907271f9a118630f582395ea10e87436be9e7087692d4377f335",
+          "declaration": "comparison_transports_entire_face",
+          "span": {
+            "start": 2348,
+            "end": 3154,
+            "sha256": "ebb08da418f60780f77c117645e165305737b1a12355143d56837e835dca4184"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), App(Var(9), App(Var(8), Var(1)))), App(Var(9), Var(3))), actual: App(App(Var(11), App(Var(8), Var(1))), Var(3)) }"
+        }
+      }
+    },
+    {
+      "declaration": "factor_through_observed_class",
+      "universe": 1,
+      "source": {
+        "sha256": "afe88ec70c4eceff03c1dbdbb6d71601c448b34d2da70952c08ad7619b5e9890",
+        "declaration": "factor_through_observed_class",
+        "span": {
+          "start": 274,
+          "end": 1174,
+          "sha256": "327f782b15672850494d4e10643c17b03f0f92712fec2136e5a28d3a791dfc42"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "22b7b3bdd4e874b04c7316b74492c951da1b01c4162a386611ef5c4a47498386",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "ba0cd72e7b818bc352a15025ec522ca4448e1314ce40ccd80c838a344b689e6c",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(inverse_at_x);",
+        "replacement": "",
+        "source": {
+          "sha256": "a697589f9fc5616817dcc00734ed48f75ecd50e16d96aac725c16ff98b4fcf0e",
+          "declaration": "factor_through_observed_class",
+          "span": {
+            "start": 274,
+            "end": 1152,
+            "sha256": "a6a0d8b48b6b14fbe4a54fd7603ebf630507e86d3406d11159b3a598877fc8f4"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "common_arrow_identifies_atom_paths",
+      "universe": 1,
+      "source": {
+        "sha256": "afe88ec70c4eceff03c1dbdbb6d71601c448b34d2da70952c08ad7619b5e9890",
+        "declaration": "common_arrow_identifies_atom_paths",
+        "span": {
+          "start": 1403,
+          "end": 2108,
+          "sha256": "3ec402173021260f6645e6b2ac779999050d0b857a4009ec6b8e80c82d21310e"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "c97023da640ac43bb7fbb9128e10525f60f5be719bf0f8939f3b7558c6be459d",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "6b535307a2aae7a50c1d554a5c39cc6096d7a37829da075f4db099b1741032f7",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(factor_j);",
+        "replacement": "",
+        "source": {
+          "sha256": "ae80cb9da2921e1d20446a42c7f7cc3dea68f7c3c628c2fc8488394cfd4bb4a6",
+          "declaration": "common_arrow_identifies_atom_paths",
+          "span": {
+            "start": 1403,
+            "end": 2090,
+            "sha256": "aa347ae2d8c6504782092fadb2aa9fbe83b313a0184201abd077a32f167e144d"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Id { ty: Var(10), lhs: Var(6), rhs: App(App(App(Var(7), Var(4)), App(App(Var(8), Var(4)), Var(2))), App(App(Var(9), Var(4)), Var(2))) }, actual: Id { ty: Var(10), lhs: Var(6), rhs: Var(6) } }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_transports_entire_face",
+      "universe": 1,
+      "source": {
+        "sha256": "afe88ec70c4eceff03c1dbdbb6d71601c448b34d2da70952c08ad7619b5e9890",
+        "declaration": "comparison_transports_entire_face",
+        "span": {
+          "start": 2387,
+          "end": 3238,
+          "sha256": "f2b05fd7aabf5444fa967036a0d31a65abfb0f235b612e6cb9896e2c9e3f8ac6"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "6c74b532028ea067b5061248733e44ca18ac3933b68b95cfb8615d681cfa4a24",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "b5809efbd81f3e3188a4a7c04dba94db67fe198f879f5bd4b58d24e075bb1075",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "send_arrow(p(i), witness, face(i, h))",
+        "replacement": "face(i, h)",
+        "source": {
+          "sha256": "f554c996031970f571d510ba7b1505ea2f52902e4404afb893b269a45c6ca5a1",
+          "declaration": "comparison_transports_entire_face",
+          "span": {
+            "start": 2387,
+            "end": 3211,
+            "sha256": "4dccb0a69f2599aeefce5e1cd561170a9141007bbae735e3c700300d7974d4fd"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), App(Var(9), App(Var(8), Var(1)))), App(Var(9), Var(3))), actual: App(App(Var(11), App(Var(8), Var(1))), Var(3)) }"
+        }
+      }
+    },
+    {
+      "declaration": "factor_through_observed_class",
+      "universe": 2,
+      "source": {
+        "sha256": "6c58ff808bde8cd13fb26902c92ed7abd94445e1ed63e9def86bf66a8ea81c41",
+        "declaration": "factor_through_observed_class",
+        "span": {
+          "start": 274,
+          "end": 1174,
+          "sha256": "dd55ff6014ace75c455bef1c9431cf0a334482c216181bd571142af99fd02793"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "1657dcb2a178ee9c37c878f96e34172ed290377d8d0c359287d9d6e7f7993e28",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "ad89bd743937c03e70449f5a3c3ea242bce997ac1a2b9caf3406b05c21daa7f1",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(inverse_at_x);",
+        "replacement": "",
+        "source": {
+          "sha256": "fd448b28c827c9cd2ce34392db8b71ff3357480908f76f1d6f09c99c65e32384",
+          "declaration": "factor_through_observed_class",
+          "span": {
+            "start": 274,
+            "end": 1152,
+            "sha256": "a510c17d5c2f0da65b48a75ea43ef34457307523353cf08e3c9dc26dc6d81cfe"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "rewrite endpoint does not occur in the goal"
+        }
+      }
+    },
+    {
+      "declaration": "common_arrow_identifies_atom_paths",
+      "universe": 2,
+      "source": {
+        "sha256": "6c58ff808bde8cd13fb26902c92ed7abd94445e1ed63e9def86bf66a8ea81c41",
+        "declaration": "common_arrow_identifies_atom_paths",
+        "span": {
+          "start": 1403,
+          "end": 2108,
+          "sha256": "81521ca6be9803a0228e3216560bcc2ec9d0deb7b7d7b599fb767fe6f492068d"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "ec6436e2c84d74452fc51fb000fcb7f04d4b26216f98bb112e5a7f768c81e4c8",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "72c138ac2ed89cc89853731be7fa33e5c7f75ee2ce1bfed80362ced13d659296",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "rewrite(factor_j);",
+        "replacement": "",
+        "source": {
+          "sha256": "ed6c6b2ea31672d7505d67c412a7ea9ae2f293fe01405cbb00d67874564866e9",
+          "declaration": "common_arrow_identifies_atom_paths",
+          "span": {
+            "start": 1403,
+            "end": 2090,
+            "sha256": "8e3804c9d8ff326a1de650692576e7f80747bb964835cce673f289a0bef10620"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "TypeMismatch { expected: Id { ty: Var(10), lhs: Var(6), rhs: App(App(App(Var(7), Var(4)), App(App(Var(8), Var(4)), Var(2))), App(App(Var(9), Var(4)), Var(2))) }, actual: Id { ty: Var(10), lhs: Var(6), rhs: Var(6) } }"
+        }
+      }
+    },
+    {
+      "declaration": "comparison_transports_entire_face",
+      "universe": 2,
+      "source": {
+        "sha256": "6c58ff808bde8cd13fb26902c92ed7abd94445e1ed63e9def86bf66a8ea81c41",
+        "declaration": "comparison_transports_entire_face",
+        "span": {
+          "start": 2387,
+          "end": 3238,
+          "sha256": "275f2cc4e707c62cdea89ab4fb2919dfa46bfd6dbcdef3cb2e214cb663dc5b10"
+        }
+      },
+      "elaborator": "c171cd06b26ab2f0748754c9b16f089e554cc603bc5d15513a640810576b03a0",
+      "native": {
+        "profile": "verum-native/1",
+        "checker": "784ade37a06d09981c1d0ef55b309eed1fa45567ca89e9432053c553467f9a64",
+        "accepted": true,
+        "outcome": "accepted",
+        "limits": {
+          "max_bytes": 1048576,
+          "max_nodes": 65536,
+          "max_depth": 128
+        },
+        "worker": null,
+        "diagnostic": null
+      },
+      "judgment_sha256": "546c7677729f96b2749d343cf87419ed929477846e3e7477709d1432a5a3b8ee",
+      "independent_typecheck": true,
+      "exact_independent_source_terms": true,
+      "standalone_kernel": {
+        "checker": "9b778c78800905878954b0eb6f5ca36602990864885c3ea6349a7351a30b980d",
+        "outcome": "accepted",
+        "mutation": {
+          "body": {
+            "Var": 0
+          },
+          "judgment_sha256": "026f55a3e54a23f476cddb06dd3ae5bad458b7ee8472f614803aee1168c1120a",
+          "outcome": "rejected",
+          "diagnostic": {
+            "code": "type_mismatch",
+            "stage": "substitution",
+            "message": "The native checker did not establish the judgment."
+          }
+        }
+      },
+      "mutation": {
+        "original": "send_arrow(p(i), witness, face(i, h))",
+        "replacement": "face(i, h)",
+        "source": {
+          "sha256": "8d91e386b5f6bd44ace819b23f4631d9965b9dbfc995d7af89b59943628db4be",
+          "declaration": "comparison_transports_entire_face",
+          "span": {
+            "start": 2387,
+            "end": 3211,
+            "sha256": "b8b8b685324230da8fbdb049cc343447848c949146ad06e4dccb91d4636ba161"
+          }
+        },
+        "diagnostic": {
+          "code": "ill_typed_source",
+          "stage": "elaboration",
+          "message": "DomainMismatch { expected: App(App(Var(10), App(Var(9), App(Var(8), Var(1)))), App(Var(9), Var(3))), actual: App(App(Var(11), App(Var(8), Var(1))), Var(3)) }"
+        }
+      }
+    }
+  ],
+  "standalone_kernel_binary_sha256": "d7f6ec4c750deb098db88e65cc47f982498b2ccb5b59558a9685e526abb1ab74"
+}
